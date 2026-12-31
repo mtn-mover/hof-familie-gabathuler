@@ -70,7 +70,7 @@ const fragen: Frage[] = [
   {
     frage: 'Was gibt es im Hofladen zu kaufen?',
     antwort:
-      'Je nach Saison Rindfleisch, Rindsbratwürste, Siedwürste, Salsiz, Mostbröckli, Alpkäse, Eier, Kartoffeln und Traubentau, unsere alkoholfreie Traubenschorle.',
+      'Je nach Saison Rindfleisch, Rindsbratwürste, Siedwürste, Salsiz, Mostbröckli, Alpkäse, Eier, Kartoffeln und Traubentau. Traubentau ist unsere alkoholfreie Traubenschorle.',
   },
   {
     frage: 'Wie bezahle ich im Hofladen?',

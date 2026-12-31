@@ -51,6 +51,15 @@ const fragen: Frage[] = [
     link: { href: '/hofladen', text: 'Zum Hofladen' },
   },
   {
+    frage: 'Kommt das Fleisch frisch oder gefroren?',
+    antwort:
+      'Frisch und vakuumiert, abgepackt in den Portionengrössen, die Sie bestellt haben.',
+  },
+  {
+    frage: 'Wie bezahle ich die Bestellung?',
+    antwort: 'Bar oder mit Twint, gleich wie im Hofladen.',
+  },
+  {
     frage: 'Was kostet das Fleisch?',
     antwort:
       'Die aktuellen Preise pro Kilo stehen im Formular. Der endgültige Preis kann je nach tatsächlichem Gewicht leicht abweichen.',
