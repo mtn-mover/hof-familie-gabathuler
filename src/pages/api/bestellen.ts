@@ -296,7 +296,7 @@ Bei Fragen erreichen Sie uns unter:
 - E-Mail: info@hof-gabathuler.ch
 
 Freundliche Grüsse
-Familie Gabathuler-Risch
+Familie Gabathuler
 
 ---
 Ihre Bestellung:

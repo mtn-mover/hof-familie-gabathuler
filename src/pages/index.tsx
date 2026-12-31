@@ -51,7 +51,7 @@ const features = [
 const galleryImages = [
   { src: '/images/2026/kuehe-st-luzisteig.jpg', alt: 'Unsere Kühe unterwegs auf der St. Luzisteig' },
   { src: '/images/2026/mutterkuh-mit-kalb.jpg', alt: 'Mutterkuh mit ihrem Kalb' },
-  { src: '/images/family/Familie Gabathuler.JPG', alt: 'Familie Gabathuler-Risch' },
+  { src: '/images/family/Familie Gabathuler.JPG', alt: 'Familie Gabathuler' },
   { src: '/images/2026/maehdrescher.jpg', alt: 'Getreideernte im Abendlicht' },
   { src: '/images/farm/Kuehe auf Alp.jpg', alt: 'Kühe auf der Alp mit Bergpanorama' },
   { src: '/images/2026/reben-im-herbst.jpg', alt: 'Reife Trauben im Rebberg' },
@@ -178,7 +178,7 @@ export default function Home() {
               <div className="aspect-[4/3] rounded-2xl overflow-hidden relative group">
                 <Image
                   src="/images/family/Familie Gabathuler2.jpg"
-                  alt="Familie Gabathuler-Risch auf ihrem Hof in Fläsch"
+                  alt="Familie Gabathuler auf ihrem Hof in Fläsch"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -202,7 +202,7 @@ export default function Home() {
                 Über uns
               </span>
               <h2 className="section-title mb-6">
-                Familie Gabathuler-Risch
+                Familie Gabathuler
               </h2>
               <div className="space-y-4 text-primary-600 leading-relaxed">
                 <p>
@@ -303,7 +303,7 @@ export default function Home() {
                     </div>
                   </div>
                   <address className="not-italic text-primary-600 mb-4">
-                    <p className="font-medium text-primary-800">Familie Gabathuler-Risch</p>
+                    <p className="font-medium text-primary-800">Familie Gabathuler</p>
                     <p>St. Luzi 15</p>
                     <p>7306 Fläsch</p>
                   </address>

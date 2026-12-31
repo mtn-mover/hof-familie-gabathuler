@@ -81,7 +81,7 @@ export default function Layout({
 
         {/* Additional SEO */}
         <meta name="robots" content="index, follow" />
-        <meta name="author" content="Familie Gabathuler-Risch" />
+        <meta name="author" content="Familie Gabathuler" />
         <meta name="geo.region" content="CH-GR" />
         <meta name="geo.placename" content="Fläsch" />
 

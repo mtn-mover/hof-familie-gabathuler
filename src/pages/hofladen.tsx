@@ -388,7 +388,7 @@ export default function HofladenPage() {
                   Adresse
                 </h4>
                 <address className="not-italic space-y-2 text-primary-600">
-                  <p className="font-medium text-primary-800">Familie Gabathuler-Risch</p>
+                  <p className="font-medium text-primary-800">Familie Gabathuler</p>
                   <p>St. Luzi 15</p>
                   <p>7306 Fläsch</p>
                   <p>Graubünden, Schweiz</p>
