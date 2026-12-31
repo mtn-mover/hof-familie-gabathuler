@@ -2,7 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: [],
+    // Next 16 only serves listed qualities; these are the ones used on the pages
+    qualities: [75, 85, 90],
   },
   async headers() {
     return [
