@@ -55,8 +55,8 @@ export default function ContactPage() {
 
   return (
     <Layout
-      title="Kontakt"
-      description="Kontaktieren Sie Familie Gabathuler-Risch in Fläsch. Wir freuen uns auf Ihre Anfrage für frisches Rindfleisch aus Mutterkuhhaltung."
+      title="Kontakt und Anfahrt"
+      description="So erreichen Sie den Hof Familie Gabathuler: St. Luzi 15, 7306 Fläsch, Telefon 079 640 01 83. Fragen zu Rindfleisch und Hofladen beantworten wir gerne."
     >
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">

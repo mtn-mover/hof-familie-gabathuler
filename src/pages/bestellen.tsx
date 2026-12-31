@@ -227,16 +227,6 @@ export default function BestellenPage() {
     return ((item.portionen * (portionsGramm(item.portionsgroesse) ?? 0)) / 1000) * pricePerKg
   }
 
-  if (isLoading) {
-    return (
-      <Layout title="Bestellen" description="Rindfleisch bestellen bei Hof Familie Gabathuler">
-        <div className="min-h-screen flex items-center justify-center">
-          <p className="text-primary-600">Lädt...</p>
-        </div>
-      </Layout>
-    )
-  }
-
   // Success message
   if (submitStatus === 'success') {
     return (
@@ -282,8 +272,8 @@ export default function BestellenPage() {
 
   return (
     <Layout
-      title="Bestellen"
-      description="Bestellen Sie Rindfleisch aus Mutterkuhhaltung direkt bei Familie Gabathuler in Fläsch."
+      title="Rindfleisch bestellen ab Hof"
+      description="Rindfleisch aus Mutterkuhhaltung online bestellen: Mischpakete mit 10, 15 oder 20 kg oder einzelne Stücke. Abholung in Fläsch oder Lieferung im Umkreis von 20 km."
     >
       {/* Hero */}
       <section className="bg-hero-gradient py-20">
@@ -305,14 +295,18 @@ export default function BestellenPage() {
       {/* Form */}
       <section className="section bg-white">
         <div className="container-custom max-w-4xl">
-          <form onSubmit={handleSubmit} className="space-y-10">
+          <form onSubmit={handleSubmit}>
+            {/* Locked until the page is live, otherwise early input would be lost */}
+            <fieldset disabled={isLoading} className="space-y-10 min-w-0">
             {/* Liefertermin */}
             <div className="bg-primary-50 rounded-2xl p-6 md:p-8">
               <h2 className="font-serif text-xl font-bold text-primary-800 mb-2">
                 Liefertermin <span className="text-red-500">*</span>
               </h2>
               <p className="text-primary-600 mb-6">Bitte wählen Sie einen Termin aus:</p>
-              {termine.filter((t) => t.status === 'aktiv').length === 0 ? (
+              {isLoading ? (
+                <p className="text-primary-600">Termine werden geladen …</p>
+              ) : termine.filter((t) => t.status === 'aktiv').length === 0 ? (
                 <p className="text-primary-600">
                   Aktuell sind keine Termine verfügbar. Bitte kontaktieren Sie uns.
                 </p>
@@ -823,6 +817,7 @@ export default function BestellenPage() {
                 Sie erhalten eine Bestätigungsmail nach dem Absenden.
               </p>
             </div>
+            </fieldset>
           </form>
         </div>
       </section>
