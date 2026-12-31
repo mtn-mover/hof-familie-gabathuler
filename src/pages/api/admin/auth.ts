@@ -3,7 +3,7 @@ import { requireAdmin } from '@/lib/apiHelpers'
 
 type AuthResponse = {
   success: boolean
-  message?: string
+  error?: string
 }
 
 export default async function handler(
@@ -11,7 +11,7 @@ export default async function handler(
   res: NextApiResponse<AuthResponse>
 ) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ success: false, message: 'Method not allowed' })
+    return res.status(405).json({ success: false, error: 'Method not allowed' })
   }
 
   if (await requireAdmin(req, res, req.body?.password)) {

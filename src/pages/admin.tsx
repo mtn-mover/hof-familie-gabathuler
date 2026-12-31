@@ -19,6 +19,12 @@ const fleischstueckeLabels: Record<string, string> = {
   leber: 'Leber',
 }
 
+// The API says why it refused (wrong password, too many attempts, storage down)
+async function readError(res: Response): Promise<string> {
+  const data = await res.json().catch(() => null)
+  return typeof data?.error === 'string' ? data.error : 'Unbekannter Fehler'
+}
+
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState('')
@@ -28,6 +34,7 @@ export default function AdminPage() {
   const [termine, setTermine] = useState<Termin[]>([])
   const [preise, setPreise] = useState<Preise | null>(null)
   const [saisonales, setSaisonales] = useState<SaisonalesProdukt[]>([])
+  const [saveError, setSaveError] = useState('')
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
 
   // Load data when authenticated
@@ -71,7 +78,7 @@ export default function AdminPage() {
       if (res.ok) {
         setIsAuthenticated(true)
       } else {
-        setAuthError('Falsches Passwort')
+        setAuthError(await readError(res))
       }
     } catch (error) {
       setAuthError('Verbindungsfehler')
@@ -93,9 +100,11 @@ export default function AdminPage() {
         setSaveStatus('saved')
         setTimeout(() => setSaveStatus('idle'), 2000)
       } else {
+        setSaveError(await readError(res))
         setSaveStatus('error')
       }
     } catch (error) {
+      setSaveError('Verbindungsfehler')
       setSaveStatus('error')
     }
   }
@@ -113,9 +122,11 @@ export default function AdminPage() {
         setSaveStatus('saved')
         setTimeout(() => setSaveStatus('idle'), 2000)
       } else {
+        setSaveError(await readError(res))
         setSaveStatus('error')
       }
     } catch (error) {
+      setSaveError('Verbindungsfehler')
       setSaveStatus('error')
     }
   }
@@ -165,9 +176,11 @@ export default function AdminPage() {
         setSaveStatus('saved')
         setTimeout(() => setSaveStatus('idle'), 2000)
       } else {
+        setSaveError(await readError(res))
         setSaveStatus('error')
       }
     } catch (error) {
+      setSaveError('Verbindungsfehler')
       setSaveStatus('error')
     }
   }
@@ -280,7 +293,7 @@ export default function AdminPage() {
             >
               {saveStatus === 'saving' && 'Wird gespeichert...'}
               {saveStatus === 'saved' && 'Gespeichert!'}
-              {saveStatus === 'error' && 'Fehler beim Speichern'}
+              {saveStatus === 'error' && `Nicht gespeichert: ${saveError}`}
             </div>
           )}
 

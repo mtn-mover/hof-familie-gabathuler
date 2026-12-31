@@ -65,26 +65,29 @@ export async function rateLimit(
 
 // Gate for every endpoint that takes the admin password. Answers the request itself and returns
 // false unless the password is right. Counts first, so parallel guesses cannot slip through;
-// a right password gives its attempt back, so saving often never locks the farm out
+// a right password gives its attempt back, so saving often never locks the farm out.
+// Fails closed: without the counter guesses would be unlimited, and saving needs KV anyway
 export async function requireAdmin(
   req: NextApiRequest,
   res: NextApiResponse,
   password: unknown
 ): Promise<boolean> {
-  const key = windowKey(req, 'admin-auth', 900)
-  try {
-    if ((await countHit(key, 900)) > 10) {
-      const text = 'Zu viele Versuche. Bitte warten Sie 15 Minuten.'
-      res.status(429).json({ success: false, message: text, error: text })
-      return false
-    }
-  } catch (error) {
-    console.error('Admin rate limit check failed:', error)
-  }
-  if (!isAdminAuthorized(password)) {
-    res.status(401).json({ success: false, message: 'Falsches Passwort', error: 'Nicht autorisiert' })
+  const deny = (status: number, error: string) => {
+    res.status(status).json({ success: false, error })
     return false
   }
+
+  const key = windowKey(req, 'admin-auth', 900)
+  let count: number
+  try {
+    count = await countHit(key, 900)
+  } catch (error) {
+    console.error('Admin rate limit check failed:', error)
+    return deny(503, 'Der Speicher ist gerade nicht erreichbar. Bitte später nochmals versuchen.')
+  }
+  if (count > 10) return deny(429, 'Zu viele Versuche. Bitte warten Sie 15 Minuten.')
+  if (!isAdminAuthorized(password)) return deny(401, 'Falsches Passwort')
+
   await withTimeout(kv.decr(key), 1500).catch(() => {})
   return true
 }
