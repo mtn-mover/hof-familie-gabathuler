@@ -1,9 +1,9 @@
-import type { NextApiRequest } from 'next'
+import type { NextApiRequest, NextApiResponse } from 'next'
 import { timingSafeEqual } from 'crypto'
 import { kv } from '@vercel/kv'
 
 // Fails closed: an unset ADMIN_PASSWORD must never allow writes
-export function isAdminAuthorized(password: unknown): boolean {
+function isAdminAuthorized(password: unknown): boolean {
   const adminPassword = process.env.ADMIN_PASSWORD
   if (!adminPassword || typeof password !== 'string' || password.length === 0) {
     return false
@@ -34,6 +34,20 @@ export function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   ])
 }
 
+function windowKey(req: NextApiRequest, scope: string, windowSeconds: number): string {
+  const window = Math.floor(Date.now() / 1000 / windowSeconds)
+  return `ratelimit:${scope}:${getClientIp(req)}:${window}`
+}
+
+async function countHit(key: string, windowSeconds: number): Promise<number> {
+  const count = await withTimeout(kv.incr(key), 1500)
+  if (count === 1) {
+    // Best-effort cleanup; correctness comes from the windowed key
+    await withTimeout(kv.expire(key, windowSeconds * 2), 1500).catch(() => {})
+  }
+  return count
+}
+
 // Fixed-window limiter. Fails open: KV problems must never block real orders
 export async function rateLimit(
   req: NextApiRequest,
@@ -42,18 +56,37 @@ export async function rateLimit(
   windowSeconds: number
 ): Promise<boolean> {
   try {
-    const window = Math.floor(Date.now() / 1000 / windowSeconds)
-    const key = `ratelimit:${scope}:${getClientIp(req)}:${window}`
-    const count = await withTimeout(kv.incr(key), 1500)
-    if (count === 1) {
-      // Best-effort cleanup; correctness comes from the windowed key
-      await withTimeout(kv.expire(key, windowSeconds * 2), 1500).catch(() => {})
-    }
-    return count <= limit
+    return (await countHit(windowKey(req, scope, windowSeconds), windowSeconds)) <= limit
   } catch (error) {
     console.error('Rate limit check failed:', error)
     return true
   }
+}
+
+// Gate for every endpoint that takes the admin password. Answers the request itself and returns
+// false unless the password is right. Counts first, so parallel guesses cannot slip through;
+// a right password gives its attempt back, so saving often never locks the farm out
+export async function requireAdmin(
+  req: NextApiRequest,
+  res: NextApiResponse,
+  password: unknown
+): Promise<boolean> {
+  const key = windowKey(req, 'admin-auth', 900)
+  try {
+    if ((await countHit(key, 900)) > 10) {
+      const text = 'Zu viele Versuche. Bitte warten Sie 15 Minuten.'
+      res.status(429).json({ success: false, message: text, error: text })
+      return false
+    }
+  } catch (error) {
+    console.error('Admin rate limit check failed:', error)
+  }
+  if (!isAdminAuthorized(password)) {
+    res.status(401).json({ success: false, message: 'Falsches Passwort', error: 'Nicht autorisiert' })
+    return false
+  }
+  await withTimeout(kv.decr(key), 1500).catch(() => {})
+  return true
 }
 
 export function clip(value: unknown, maxLength: number): string {
