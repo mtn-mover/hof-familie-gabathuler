@@ -62,6 +62,9 @@ const hofladenImages = [
   { src: '/images/hofladen/Hofladen Angebot3.jpg', alt: 'Regionale Spezialitäten' },
   { src: '/images/hofladen/Hofladen Eier.jpg', alt: 'Frische Eier vom Hof' },
   { src: '/images/hofladen/Hofladen2.JPG', alt: 'Unser Hofladen von aussen' },
+  { src: '/images/2026/alpkaese.jpg', alt: 'Alpkäse im Käsekeller' },
+  { src: '/images/2026/siedwuerste.jpg', alt: 'Siedwürste vom Rind' },
+  { src: '/images/2026/bratwuerste.jpg', alt: 'Rindsbratwürste' },
 ]
 
 export default function HofladenPage() {

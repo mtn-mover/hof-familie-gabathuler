@@ -1,6 +1,7 @@
 import { useState, useEffect, FormEvent, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import Layout from '@/components/Layout'
+import { portionsGramm, portionsgroessen, standardPortion } from '@/lib/portionen'
 import type { Termin } from './api/termine'
 import type { Preise } from './api/preise'
 import type { Bestellung } from './api/bestellen'
@@ -30,11 +31,6 @@ const mischpaketInhalt10kg = [
   { kg: 0.8, name: 'Plätzli' },
   { kg: 0.6, name: 'Steak' },
   { kg: 0.6, name: 'Huft/Filet' },
-]
-
-const portionsgroessen = [
-  { value: 'mittel', label: 'ca. 250g (2 Personen pro Pack)', gramm: 250 },
-  { value: 'gross', label: 'ca. 500g (4 Personen pro Pack)', gramm: 500 },
 ]
 
 const bratenOptionen = ['Braten', 'Plätzli für Fleischvögel', 'Saftplätzli']
@@ -119,9 +115,7 @@ export default function BestellenPage() {
         if (fleischItem) {
           const pricePerKg =
             preise.einzelpreise[fleischItem.key as keyof typeof preise.einzelpreise] || 0
-          const selectedSize = portionsgroessen.find((p) => p.label === item.portionsgroesse)
-          const grammPerPortion = selectedSize?.gramm || 250
-          const totalKg = (item.portionen * grammPerPortion) / 1000
+          const totalKg = (item.portionen * (portionsGramm(item.portionsgroesse) ?? 0)) / 1000
           einzelTotal += totalKg * pricePerKg
         }
       }
@@ -207,7 +201,7 @@ export default function BestellenPage() {
   const addEinzelItem = () => {
     setEinzelItems([
       ...einzelItems,
-      { fleischstueck: '', portionen: 1, portionsgroesse: portionsgroessen[0].label },
+      { fleischstueck: '', portionen: 1, portionsgroesse: standardPortion },
     ])
   }
 
@@ -230,9 +224,7 @@ export default function BestellenPage() {
 
   const calculateItemTotal = (item: EinzelItem) => {
     const pricePerKg = getItemPrice(item.fleischstueck)
-    const selectedSize = portionsgroessen.find((p) => p.label === item.portionsgroesse)
-    const grammPerPortion = selectedSize?.gramm || 250
-    return ((item.portionen * grammPerPortion) / 1000) * pricePerKg
+    return ((item.portionen * (portionsGramm(item.portionsgroesse) ?? 0)) / 1000) * pricePerKg
   }
 
   if (isLoading) {
@@ -472,11 +464,14 @@ export default function BestellenPage() {
                     >
                       <option value="">Bitte wählen...</option>
                       {portionsgroessen.map((option) => (
-                        <option key={option.value} value={option.label}>
-                          {option.label}
+                        <option key={option} value={option}>
+                          {option}
                         </option>
                       ))}
                     </select>
+                    <p className="text-sm text-primary-500 mt-2">
+                      Frei wählbar von 150 bis 1000 g. Richtwert: 250 g reichen für 2 Personen.
+                    </p>
                   </div>
 
                   {/* Sonderwünsche - Improved Display */}
@@ -634,8 +629,8 @@ export default function BestellenPage() {
                               className="w-full px-3 py-2 rounded-lg border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 bg-white"
                             >
                               {portionsgroessen.map((option) => (
-                                <option key={option.value} value={option.label}>
-                                  {option.label}
+                                <option key={option} value={option}>
+                                  {option}
                                 </option>
                               ))}
                             </select>

@@ -3,6 +3,7 @@ import { Resend } from 'resend'
 import { kv } from '@vercel/kv'
 import { defaultPreise, type Preise } from './preise'
 import { clip, isValidEmail, rateLimit, withTimeout } from '@/lib/apiHelpers'
+import { portionsGramm } from '@/lib/portionen'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -21,11 +22,6 @@ const fleischstuecke = [
   { key: 'huft', label: 'Huft' },
   { key: 'filet', label: 'Filet' },
   { key: 'leber', label: 'Leber' },
-]
-
-const portionsgroessen = [
-  { value: 'mittel', label: 'ca. 250g (2 Personen pro Pack)', gramm: 250 },
-  { value: 'gross', label: 'ca. 500g (4 Personen pro Pack)', gramm: 500 },
 ]
 
 export type Bestellung = {
@@ -79,7 +75,7 @@ LIEFERTERMIN: ${bestellung.liefertermin}
     text += `
 MISCHPAKET:
 - Grösse: ${bestellung.mischpaketGroesse} kg
-- Portionsgrösse: ${bestellung.portionsgroesse || 'Standard'} g
+- Portionsgrösse: ${bestellung.portionsgroesse || 'Standard'}
 `
   }
 
@@ -104,7 +100,7 @@ SONDERWÜNSCHE:
 EINZELBESTELLUNGEN:
 `
       activeItems.forEach((item) => {
-        text += `- ${item.fleischstueck}: ${item.portionen} Portionen (${item.portionsgroesse})
+        text += `- ${item.fleischstueck}: ${item.portionen} ${item.portionen === 1 ? 'Portion' : 'Portionen'} à ${item.portionsgroesse}
 `
       })
     }
@@ -147,7 +143,6 @@ export default async function handler(
   }
 
   const fleischLabels = fleischstuecke.map((f) => f.label)
-  const portionsLabels = portionsgroessen.map((p) => p.label)
 
   const rawEinzel = (Array.isArray(raw.einzelbestellungen) ? raw.einzelbestellungen : []) as Array<{
     fleischstueck?: unknown
@@ -166,12 +161,20 @@ export default async function handler(
         typeof item?.portionen === 'number' && Number.isInteger(item.portionen) && item.portionen > 0
           ? Math.min(item.portionen, 999)
           : 0,
-      portionsgroesse:
-        typeof item?.portionsgroesse === 'string' && portionsLabels.includes(item.portionsgroesse)
-          ? item.portionsgroesse
-          : portionsgroessen[0].label,
+      gramm: portionsGramm(item?.portionsgroesse),
     }))
     .filter((item) => item.fleischstueck && item.portionen > 0)
+
+  // Never guess a size: a silently changed portion would mean wrong meat and a wrong price
+  const mischpaketGramm = portionsGramm(raw.portionsgroesse)
+  if (
+    einzelbestellungen.some((item) => item.gramm === null) ||
+    (raw.portionsgroesse && mischpaketGramm === null)
+  ) {
+    return res
+      .status(400)
+      .json({ error: 'Bitte wählen Sie eine Portionsgrösse zwischen 150 und 1000 g' })
+  }
 
   const bestellung: Bestellung = {
     name: clip(raw.name, 120),
@@ -184,13 +187,16 @@ export default async function handler(
     mischpaketGroesse: ['10', '15', '20'].includes(raw.mischpaketGroesse)
       ? raw.mischpaketGroesse
       : '',
-    portionsgroesse: portionsLabels.includes(raw.portionsgroesse) ? raw.portionsgroesse : '',
+    portionsgroesse: mischpaketGramm ? `${mischpaketGramm} g` : '',
     mehrGehacktes: raw.mehrGehacktes === true,
     bratenAufteilung: (Array.isArray(raw.bratenAufteilung) ? raw.bratenAufteilung : []).filter(
       (option: unknown): option is string =>
         typeof option === 'string' && bratenOptionen.includes(option)
     ),
-    einzelbestellungen,
+    einzelbestellungen: einzelbestellungen.map(({ gramm, ...item }) => ({
+      ...item,
+      portionsgroesse: `${gramm} g`,
+    })),
   }
 
   if (!bestellung.name || !bestellung.email || !bestellung.liefertermin) {
@@ -231,12 +237,10 @@ export default async function handler(
           const fleischItem = fleischstuecke.find((f) => f.label === item.fleischstueck)
           if (fleischItem) {
             const pricePerKg = preise.einzelpreise[fleischItem.key as keyof typeof preise.einzelpreise] || 0
-            const selectedSize = portionsgroessen.find((p) => p.label === item.portionsgroesse)
-            const grammPerPortion = selectedSize?.gramm || 250
-            const totalKg = (item.portionen * grammPerPortion) / 1000
+            const totalKg = (item.portionen * (portionsGramm(item.portionsgroesse) ?? 0)) / 1000
             const itemTotal = totalKg * pricePerKg
             einzelTotal += itemTotal
-            einzelDetails.push(`  ${item.fleischstueck}: ${item.portionen} x ${item.portionsgroesse} = ${totalKg.toFixed(1)} kg x CHF ${pricePerKg.toFixed(2)}/kg = CHF ${itemTotal.toFixed(2)}`)
+            einzelDetails.push(`  ${item.fleischstueck}: ${item.portionen} x ${item.portionsgroesse} = ${totalKg.toFixed(2)} kg x CHF ${pricePerKg.toFixed(2)}/kg = CHF ${itemTotal.toFixed(2)}`)
           }
         }
       })

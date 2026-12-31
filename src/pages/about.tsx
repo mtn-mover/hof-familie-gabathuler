@@ -126,10 +126,10 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-primary-600 leading-relaxed mb-8">
                 <p>
-                  Wir sind die Familie Gabathuler aus Fläsch in der Bündner Herrschaft. An unserem Leben auf dem Bauernhof gefällt uns der tägliche Kontakt mit den Tieren und der Natur.
+                  Wir sind die Familie Gabathuler aus Fläsch in der Bündner Herrschaft. An unserem Leben auf dem Bauernhof schätzen wir besonders den täglichen Kontakt zu den Tieren und zur Natur sowie die abwechslungsreiche Arbeit, die damit verbunden ist.
                 </p>
                 <p>
-                  Wir arbeiten auf unserem Betrieb mit und für die Natur.
+                  Es ist uns wichtig, die Kreisläufe auf unserem Betrieb zu erhalten und unsere Böden sorgfältig, nachhaltig und verantwortungsvoll zu bewirtschaften.
                 </p>
               </div>
 
@@ -156,6 +156,58 @@ export default function AboutPage() {
                   </svg>
                   <ProtectedEmailLink className="text-primary-700 hover:text-secondary-600 transition-colors" />
                 </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* History Section */}
+      <section id="geschichte" className="section bg-white !pt-0 scroll-mt-20">
+        <div className="container-custom">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <span className="inline-block text-secondary-600 font-medium text-sm tracking-wider uppercase mb-4">
+                Geschichte
+              </span>
+              <h2 className="section-title mb-6">
+                Seit 1784 im Cadluzi
+              </h2>
+              <div className="space-y-4 text-primary-600 leading-relaxed">
+                <p>
+                  Thomas Risch, von Beruf Lehrer, übernahm durch Heirat mit Elsbeth Marugg 1837 den landwirtschaftlichen Betrieb im Cadluzi in Fläsch, der einst 1784 von Amandus Marugg und Eva Sulser erbaut wurde. Bereits damals wurde die betriebliche Existenz durch Viehhaltung, Ackerbau und Weinbau gesichert.
+                </p>
+                <p>
+                  Fünf Generationen mit dem Familiennamen Risch bewirtschafteten den Betrieb bis zum Jahr 1996, als wieder durch Heirat, von Elsbeth Risch und Josef Gabathuler, der Name der Bewirtschafter änderte.
+                </p>
+                <p className="font-medium text-primary-800">
+                  Seit dem 1. Januar 2027 führt Jann Gabathuler den Betrieb bereits in 7. Generation weiter.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Image */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <div className="aspect-[4/5] max-h-[620px] w-full rounded-2xl overflow-hidden relative group">
+                <Image
+                  src="/images/2026/hof-cadluzi.jpg"
+                  alt="Das Bauernhaus im Cadluzi in Fläsch mit Dorfbrunnen"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  quality={85}
+                />
               </div>
             </motion.div>
           </div>
@@ -279,7 +331,7 @@ export default function AboutPage() {
             >
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/images/farm/Weizen1.JPG"
+                  src="/images/2026/weizenfeld.jpg"
                   alt="Weizenfeld in Fläsch"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -310,7 +362,7 @@ export default function AboutPage() {
             >
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/images/farm/Maisfeld.jpg"
+                  src="/images/2026/maisfeld-jung.jpg"
                   alt="Maisfeld in der Bündner Herrschaft"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -341,8 +393,8 @@ export default function AboutPage() {
             >
               <div className="aspect-[4/3] relative overflow-hidden">
                 <Image
-                  src="/images/farm/Kartoffel Ernte.JPG"
-                  alt="Kartoffelernte auf dem Hof"
+                  src="/images/2026/kartoffeln-in-der-hand.jpg"
+                  alt="Frisch geerntete Kartoffeln"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -380,7 +432,7 @@ export default function AboutPage() {
             >
               <div className="aspect-[4/3] rounded-2xl overflow-hidden relative group">
                 <Image
-                  src="/images/farm/Weinbau.jpg"
+                  src="/images/2026/rebberg-flaesch.jpg"
                   alt="Rebberge in der Bündner Herrschaft"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -475,14 +527,14 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { src: '/images/farm/Kuh mit Kalb.jpg', alt: 'Kuh mit Kalb auf der Weide' },
-              { src: '/images/farm/Viele Kuehe.jpg', alt: 'Unsere Kuhherde' },
-              { src: '/images/farm/Feld mit Berge im Hintergrund.jpg', alt: 'Felder mit Bündner Bergen' },
+              { src: '/images/2026/kalb-trinkt.jpg', alt: 'Kalb trinkt bei der Mutterkuh' },
+              { src: '/images/2026/viehtrieb-wald.jpg', alt: 'Unterwegs mit der Herde' },
               { src: '/images/farm/Kuh mit Mann.jpg', alt: 'Josef Gabathuler mit einer Kuh' },
-              { src: '/images/farm/Kuehe im Stall.jpg', alt: 'Kühe im Stall' },
-              { src: '/images/farm/Ernte.jpg', alt: 'Ernte auf dem Feld' },
-              { src: '/images/farm/Kuh mit Kalb3.jpg', alt: 'Mutterkuh mit Kalb' },
-              { src: '/images/Feld mit Sonnenuntergang.jpg', alt: 'Sonnenuntergang über den Feldern' },
+              { src: '/images/2026/herde-unter-felswand.jpg', alt: 'Unsere Herde vor der Felswand' },
+              { src: '/images/2026/strohballen.jpg', alt: 'Strohernte mit Traktor und Ballenwagen' },
+              { src: '/images/2026/herde-auf-der-weide.jpg', alt: 'Mutterkühe und Kälber auf der Weide' },
+              { src: '/images/2026/kartoffelernte.jpg', alt: 'Kartoffelernte auf dem Feld' },
+              { src: '/images/2026/getreideernte-traktor.jpg', alt: 'Getreideernte mit den Traktoren' },
             ].map((image, index) => (
               <motion.div
                 key={image.src}
