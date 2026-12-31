@@ -4,6 +4,32 @@ import { useRouter } from 'next/router'
 import Header from './Header'
 import Footer from './Footer'
 
+// The bare domain redirects here, so search engines must be given this address
+const SITE_URL = 'https://www.hof-gabathuler.ch'
+
+// Business facts for Google & Co. Opening hours are left out until the farm confirms them
+const hofladenDaten = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  '@id': `${SITE_URL}/#hofladen`,
+  name: 'Hof Familie Gabathuler',
+  description:
+    'Hofladen mit Selbstbedienung in Fläsch: Rindfleisch aus Mutterkuhhaltung, Würste, Alpkäse, Eier und Kartoffeln direkt ab Hof.',
+  url: SITE_URL,
+  image: `${SITE_URL}/og.jpg`,
+  telephone: '+41 79 640 01 83',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'St. Luzi 15',
+    postalCode: '7306',
+    addressLocality: 'Fläsch',
+    addressRegion: 'GR',
+    addressCountry: 'CH',
+  },
+  currenciesAccepted: 'CHF',
+  paymentAccepted: 'Bar, TWINT',
+}
+
 interface LayoutProps {
   children: ReactNode
   title?: string
@@ -12,16 +38,14 @@ interface LayoutProps {
 
 export default function Layout({
   children,
-  title = 'Hof Familie Gabathuler',
-  description = 'Frische Produkte aus artgerechter Mutterkuhhaltung - Direkt aus Fläsch, Graubünden.',
+  title = 'Hofladen und Rindfleisch ab Hof in Fläsch',
+  description = 'Rindfleisch aus Mutterkuhhaltung, Würste, Alpkäse, Eier und Kartoffeln direkt ab Hof in Fläsch, Bündner Herrschaft. Hofladen mit Selbstbedienung.',
 }: LayoutProps) {
-  const fullTitle = title === 'Hof Familie Gabathuler'
-    ? title
-    : `${title} | Hof Familie Gabathuler`
+  const fullTitle = `${title} | Hof Familie Gabathuler`
 
   const { asPath } = useRouter()
   const path = asPath.split(/[?#]/)[0]
-  const canonicalUrl = `https://hof-gabathuler.ch${path === '/' ? '' : path}`
+  const canonicalUrl = `${SITE_URL}${path}`
 
   return (
     <>
@@ -40,6 +64,9 @@ export default function Layout({
         <meta property="og:locale" content="de_CH" />
         <meta property="og:site_name" content="Hof Familie Gabathuler" />
         <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content={`${SITE_URL}/og.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
@@ -54,6 +81,11 @@ export default function Layout({
 
         {/* Canonical */}
         <link rel="canonical" href={canonicalUrl} />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(hofladenDaten) }}
+        />
       </Head>
 
       <div className="flex flex-col min-h-screen">

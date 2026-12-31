@@ -81,8 +81,8 @@ export default function HofladenPage() {
 
   return (
     <Layout
-      title="Hofladen"
-      description="Besuchen Sie unseren Hofladen in Fläsch - Frisches Rindfleisch und regionale Produkte direkt vom Hof Familie Gabathuler."
+      title="Hofladen in Fläsch mit Selbstbedienung"
+      description="Hofladen in Fläsch, Bündner Herrschaft: Rindfleisch, Würste, Mostbröckli, Alpkäse, Eier und Kartoffeln direkt vom Bauernhof. Bezahlen mit Twint oder bar."
     >
       {/* Hero Section */}
       <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">

@@ -46,8 +46,8 @@ const philosophyItems = [
 export default function AboutPage() {
   return (
     <Layout
-      title="Über uns"
-      description="Familie Gabathuler-Risch - Tradition und Leidenschaft seit Generationen. Erfahren Sie mehr über unseren Hof in Fläsch, Graubünden."
+      title="Unser Hof und seine Geschichte"
+      description="Bauernhof in Fläsch seit 1784, heute in 7. Generation: Mutterkuhhaltung, Ackerbau und Weinbau der Familie Gabathuler in der Bündner Herrschaft."
     >
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
