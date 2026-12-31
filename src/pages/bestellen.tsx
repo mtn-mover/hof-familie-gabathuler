@@ -1,6 +1,7 @@
 import { useState, useEffect, FormEvent, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import Layout from '@/components/Layout'
+import HaeufigeFragen, { type Frage } from '@/components/HaeufigeFragen'
 import { portionsGramm, portionsgroessen, standardPortion } from '@/lib/portionen'
 import type { Termin } from './api/termine'
 import type { Preise } from './api/preise'
@@ -19,6 +20,41 @@ const fleischstuecke = [
   { key: 'huft', label: 'Huft' },
   { key: 'filet', label: 'Filet' },
   { key: 'leber', label: 'Leber' },
+]
+
+const fragen: Frage[] = [
+  {
+    frage: 'Woher stammt das Rindfleisch?',
+    antwort:
+      'Von unserem eigenen Hof in Fläsch, mitten in der Bündner Herrschaft. Die Kälber wachsen bei ihren Müttern auf. Von April bis November sind die Tiere auf der Weide rund ums Dorf und auf dem Fläscherberg. Das Fleisch stammt von zehn bis dreizehn Monate alten Jungtieren.',
+    link: { href: '/about#mutterkuhhaltung', text: 'Mehr zu unserer Mutterkuhhaltung' },
+  },
+  {
+    frage: 'Was ist in einem Mischpaket?',
+    antwort:
+      'Gehacktes, Geschnetzeltes, Siedfleisch, Voressen, Braten, Plätzli, Steak und Huft/Filet. Mischpakete gibt es mit 10, 15 oder 20 kg. Die ungefähren Mengen sehen Sie im Formular, sobald Sie eine Grösse wählen.',
+  },
+  {
+    frage: 'Kann ich auch nur einzelne Stücke bestellen?',
+    antwort:
+      'Ja, mit oder ohne Mischpaket. Sie wählen das Fleischstück, die Portionengrösse von 150 bis 1000 g und die Anzahl Portionen.',
+  },
+  {
+    frage: 'Wohin liefern Sie?',
+    antwort:
+      'Im Umkreis von 20 km um Fläsch, zum Beispiel nach Maienfeld, Jenins, Malans, Landquart, Bad Ragaz und Sargans. Wer weiter weg wohnt, holt die Bestellung bei uns auf dem Hof ab.',
+  },
+  {
+    frage: 'Wann bekomme ich mein Fleisch?',
+    antwort:
+      'Zum Termin, den Sie im Formular wählen. Wir schlachten nur wenige Male im Jahr, darum gibt es feste Termine. Dazwischen finden Sie Rindfleisch je nach Vorrat im Hofladen.',
+    link: { href: '/hofladen', text: 'Zum Hofladen' },
+  },
+  {
+    frage: 'Was kostet das Fleisch?',
+    antwort:
+      'Die aktuellen Preise pro Kilo stehen im Formular. Der endgültige Preis kann je nach tatsächlichem Gewicht leicht abweichen.',
+  },
 ]
 
 // Base amounts for 10kg package (in kg)
@@ -821,6 +857,8 @@ export default function BestellenPage() {
           </form>
         </div>
       </section>
+
+      <HaeufigeFragen fragen={fragen} className="bg-primary-50" />
     </Layout>
   )
 }

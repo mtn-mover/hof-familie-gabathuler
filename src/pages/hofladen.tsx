@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import Layout from '@/components/Layout'
+import HaeufigeFragen, { type Frage } from '@/components/HaeufigeFragen'
 import type { SaisonalesProdukt } from './api/saisonales'
 
 const offerings = [
@@ -51,6 +52,35 @@ const features = [
   {
     title: 'Transparenz',
     description: 'Sie wissen, woher Ihr Fleisch kommt',
+  },
+]
+
+const fragen: Frage[] = [
+  {
+    frage: 'Wo kann ich in der Bündner Herrschaft Fleisch direkt vom Bauernhof kaufen?',
+    antwort:
+      'Bei uns in Fläsch. Auf dem Hof Familie Gabathuler verkaufen wir Rindfleisch aus eigener Mutterkuhhaltung. Im Hofladen nehmen Sie Fleisch, Würste und Trockenfleisch direkt mit. Mischpakete und einzelne Stücke nach Mass bestellen Sie online.',
+    link: { href: '/bestellen', text: 'Rindfleisch bestellen' },
+  },
+  {
+    frage: 'Wann ist der Hofladen offen?',
+    antwort:
+      'Rund um die Uhr, sieben Tage die Woche, auch am Sonntag und an Feiertagen. Der Laden ist mit Selbstbedienung, Sie brauchen keinen Termin.',
+  },
+  {
+    frage: 'Was gibt es im Hofladen zu kaufen?',
+    antwort:
+      'Je nach Saison Rindfleisch, Rindsbratwürste, Siedwürste, Salsiz, Mostbröckli, Alpkäse, Eier, Kartoffeln und Traubentau, unsere alkoholfreie Traubenschorle.',
+  },
+  {
+    frage: 'Wie bezahle ich im Hofladen?',
+    antwort:
+      'Bar oder mit Twint. Sie nehmen die Produkte, schreiben sie mit dem Preis ins Einkaufsheft und bezahlen den Betrag.',
+  },
+  {
+    frage: 'Wo ist der Hofladen und hat es Parkplätze?',
+    antwort:
+      'Der Hofladen steht direkt auf dem Bauernhof an der St. Luzi 15 in 7306 Fläsch. Parkplätze sind am Hof vorhanden.',
   },
 ]
 
@@ -445,6 +475,8 @@ export default function HofladenPage() {
           </div>
         </div>
       </section>
+
+      <HaeufigeFragen fragen={fragen} />
 
       {/* CTA Section */}
       <section className="relative py-20 overflow-hidden">
