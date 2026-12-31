@@ -271,7 +271,11 @@ export default function AdminPage() {
               Admin-Bereich
             </h1>
             <button
-              onClick={() => setIsAuthenticated(false)}
+              onClick={() => {
+                setPassword('')
+                setSaveStatus('idle')
+                setIsAuthenticated(false)
+              }}
               className="text-sm text-primary-600 hover:text-primary-800"
             >
               Abmelden
