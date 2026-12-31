@@ -18,7 +18,7 @@ export default function ImpressumPage() {
                 Betreiber dieser Website
               </h2>
               <p>
-                Hof Familie Gabathuler-Risch
+                Hof Familie Gabathuler
                 <br />
                 St. Luzi 15
                 <br />

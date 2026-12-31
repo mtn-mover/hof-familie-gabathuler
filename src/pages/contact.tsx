@@ -272,7 +272,7 @@ export default function ContactPage() {
                     <div>
                       <h3 className="font-semibold text-primary-800 mb-1">Adresse</h3>
                       <address className="not-italic text-primary-600">
-                        <p className="font-medium">Familie Gabathuler-Risch</p>
+                        <p className="font-medium">Familie Gabathuler</p>
                         <p>St. Luzi 15</p>
                         <p>7306 Fläsch</p>
                         <p>Graubünden, Schweiz</p>

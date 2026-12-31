@@ -54,7 +54,7 @@ export default function AboutPage() {
         {/* Background Image */}
         <Image
           src="/images/family/Familie Gabathuler.JPG"
-          alt="Familie Gabathuler-Risch auf ihrem Hof"
+          alt="Familie Gabathuler auf ihrem Hof"
           fill
           className="object-cover object-[center_25%]"
           priority
@@ -76,7 +76,7 @@ export default function AboutPage() {
               Über uns
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6">
-              Familie Gabathuler-Risch
+              Familie Gabathuler
             </h1>
             <p className="text-xl text-white/80 max-w-2xl mx-auto">
               Landwirtschaft in der Bündner Herrschaft
@@ -100,7 +100,7 @@ export default function AboutPage() {
               <div className="aspect-[4/3] rounded-2xl overflow-hidden relative group">
                 <Image
                   src="/images/family/Familie Gabathuler2.jpg"
-                  alt="Familie Gabathuler-Risch"
+                  alt="Familie Gabathuler"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 50vw"

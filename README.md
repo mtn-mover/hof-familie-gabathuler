@@ -4,7 +4,7 @@ Offizielle Website für den Bauernhof Familie Gabathuler in Fläsch, Graubünden
 
 ## Über das Projekt
 
-Diese Website präsentiert den landwirtschaftlichen Betrieb der Familie Gabathuler-Risch mit Fokus auf:
+Diese Website präsentiert den landwirtschaftlichen Betrieb der Familie Gabathuler mit Fokus auf:
 - **Mutterkuhhaltung**: Artgerechte Tierhaltung in den Bündner Bergen
 - **Hofladen**: Direktverkauf von frischem Fleisch und Wurstwaren
 - **Bio Suisse**: Zertifizierte biologische Landwirtschaft
@@ -93,4 +93,4 @@ E-Mail: jogari@bluewin.ch
 
 ## Lizenz
 
-© 2024 Familie Gabathuler-Risch. Alle Rechte vorbehalten.
+© 2024 Familie Gabathuler. Alle Rechte vorbehalten.
