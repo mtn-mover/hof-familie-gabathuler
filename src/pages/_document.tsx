@@ -2,7 +2,8 @@ import { Html, Head, Main, NextScript } from 'next/document'
 
 export default function Document() {
   return (
-    <Html lang="de">
+    // Next 16 only suspends smooth scrolling on page changes when this attribute is set
+    <Html lang="de" data-scroll-behavior="smooth">
       <Head>
         {/* Favicon */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
