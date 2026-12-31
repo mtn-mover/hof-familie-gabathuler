@@ -14,6 +14,7 @@ const fleischstueckeLabels: Record<string, string> = {
   saftplaetzli: 'Saftplätzli',
   plaetzli: 'Plätzli',
   steak: 'Steak',
+  hohruecken: 'Hohrücken',
   huft: 'Huft',
   filet: 'Filet',
   leber: 'Leber',

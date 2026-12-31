@@ -16,6 +16,7 @@ const fleischstuecke = [
   { key: 'saftplaetzli', label: 'Saftplätzli' },
   { key: 'plaetzli', label: 'Plätzli' },
   { key: 'steak', label: 'Steak' },
+  { key: 'hohruecken', label: 'Hohrücken' },
   { key: 'huft', label: 'Huft' },
   { key: 'filet', label: 'Filet' },
   { key: 'leber', label: 'Leber' },

@@ -14,6 +14,7 @@ export type Preise = {
     saftplaetzli: number
     plaetzli: number
     steak: number
+    hohruecken: number
     huft: number
     filet: number
     leber: number
@@ -38,10 +39,19 @@ export const defaultPreise: Preise = {
     saftplaetzli: 34.0,
     plaetzli: 45.0,
     steak: 57.0,
+    hohruecken: 45.0,
     huft: 65.0,
     filet: 75.0,
     leber: 21.0,
   },
+}
+
+// Prices saved before a cut was added lack its key; without this it would cost CHF 0
+export function withDefaults(stored: Preise): Preise {
+  return {
+    ...stored,
+    einzelpreise: { ...defaultPreise.einzelpreise, ...stored.einzelpreise },
+  }
 }
 
 function toPrice(value: unknown): number | null {
@@ -84,7 +94,7 @@ export default async function handler(
         await kv.set('preise', preise)
       }
 
-      return res.status(200).json({ preise })
+      return res.status(200).json({ preise: withDefaults(preise) })
     }
 
     if (req.method === 'POST') {

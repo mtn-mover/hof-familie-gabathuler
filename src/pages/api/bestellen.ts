@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { Resend } from 'resend'
 import { kv } from '@vercel/kv'
-import { defaultPreise, type Preise } from './preise'
+import { defaultPreise, withDefaults, type Preise } from './preise'
 import { clip, isValidEmail, rateLimit, withTimeout } from '@/lib/apiHelpers'
 import { portionsGramm } from '@/lib/portionen'
 
@@ -19,6 +19,7 @@ const fleischstuecke = [
   { key: 'saftplaetzli', label: 'Saftplätzli' },
   { key: 'plaetzli', label: 'Plätzli' },
   { key: 'steak', label: 'Steak' },
+  { key: 'hohruecken', label: 'Hohrücken' },
   { key: 'huft', label: 'Huft' },
   { key: 'filet', label: 'Filet' },
   { key: 'leber', label: 'Leber' },
@@ -220,7 +221,7 @@ export default async function handler(
     let preise: Preise = defaultPreise
     try {
       const stored = await withTimeout(kv.get<Preise>('preise'), 1500)
-      if (stored) preise = stored
+      if (stored) preise = withDefaults(stored)
     } catch (error) {
       console.error('Preise fetch failed, using defaults:', error)
     }
