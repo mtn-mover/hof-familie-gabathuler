@@ -85,11 +85,15 @@ export async function requireAdmin(
     console.error('Admin rate limit check failed:', error)
     return deny(503, 'Der Speicher ist gerade nicht erreichbar. Bitte später nochmals versuchen.')
   }
+  const correct = isAdminAuthorized(password)
+  if (correct) {
+    // Also while blocked, otherwise a burst of valid saves would use up the attempts
+    await withTimeout(kv.decr(key), 1500).catch((error) =>
+      console.error('Admin rate limit refund failed:', error)
+    )
+  }
   if (count > 10) return deny(429, 'Zu viele Versuche. Bitte warten Sie 15 Minuten.')
-  if (!isAdminAuthorized(password)) return deny(401, 'Falsches Passwort')
-
-  await withTimeout(kv.decr(key), 1500).catch(() => {})
-  return true
+  return correct || deny(401, 'Falsches Passwort')
 }
 
 export function clip(value: unknown, maxLength: number): string {
