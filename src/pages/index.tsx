@@ -49,15 +49,15 @@ const features = [
 
 // Gallery images - die schönsten Bilder vom Hof
 const galleryImages = [
-  { src: '/images/farm/Kuehe auf Alp.jpg', alt: 'Kühe auf der Alp mit Bergpanorama' },
-  { src: '/images/farm/Kuh mit Kalb.jpg', alt: 'Kuh mit ihrem Kalb auf der Weide' },
+  { src: '/images/2026/kuehe-st-luzisteig.jpg', alt: 'Unsere Kühe unterwegs auf der St. Luzisteig' },
+  { src: '/images/2026/mutterkuh-mit-kalb.jpg', alt: 'Mutterkuh mit ihrem Kalb' },
   { src: '/images/family/Familie Gabathuler.JPG', alt: 'Familie Gabathuler-Risch' },
+  { src: '/images/2026/maehdrescher.jpg', alt: 'Getreideernte im Abendlicht' },
+  { src: '/images/farm/Kuehe auf Alp.jpg', alt: 'Kühe auf der Alp mit Bergpanorama' },
+  { src: '/images/2026/reben-im-herbst.jpg', alt: 'Reife Trauben im Rebberg' },
   { src: '/images/hofladen/Hofladen von innen.jpg', alt: 'Unser Hofladen von innen' },
-  { src: '/images/farm/Feld mit Berge im Hintergrund.jpg', alt: 'Feld mit Bündner Bergen im Hintergrund' },
   { src: '/images/farm/Viele Kuehe.jpg', alt: 'Unsere Kuhherde auf der Weide' },
-  { src: '/images/Feld mit Sonnenuntergang.jpg', alt: 'Sonnenuntergang über den Feldern' },
-  { src: '/images/farm/Ernte.jpg', alt: 'Ernte auf dem Feld' },
-  { src: '/images/hofladen/Hofladen Angebot1.jpg', alt: 'Frische Produkte im Hofladen' },
+  { src: '/images/2026/bratwuerste.jpg', alt: 'Rindsbratwürste vom Hof' },
 ]
 
 export default function Home() {
@@ -214,7 +214,7 @@ export default function Home() {
               </div>
               <div className="mt-8">
                 <Link
-                  href="/about"
+                  href="/about#geschichte"
                   className="btn-secondary"
                 >
                   Unsere Geschichte entdecken
