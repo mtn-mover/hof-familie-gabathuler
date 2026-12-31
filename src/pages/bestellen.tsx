@@ -295,7 +295,9 @@ export default function BestellenPage() {
       {/* Form */}
       <section className="section bg-white">
         <div className="container-custom max-w-4xl">
-          <form onSubmit={handleSubmit} className="space-y-10">
+          <form onSubmit={handleSubmit}>
+            {/* Locked until the page is live, otherwise early input would be lost */}
+            <fieldset disabled={isLoading} className="space-y-10 min-w-0">
             {/* Liefertermin */}
             <div className="bg-primary-50 rounded-2xl p-6 md:p-8">
               <h2 className="font-serif text-xl font-bold text-primary-800 mb-2">
@@ -815,6 +817,7 @@ export default function BestellenPage() {
                 Sie erhalten eine Bestätigungsmail nach dem Absenden.
               </p>
             </div>
+            </fieldset>
           </form>
         </div>
       </section>
