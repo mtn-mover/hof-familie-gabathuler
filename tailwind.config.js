@@ -46,8 +46,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['Merriweather', 'ui-serif', 'Georgia', 'serif'],
+        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-merriweather)', 'ui-serif', 'Georgia', 'serif'],
       },
       backgroundImage: {
         'hero-gradient': 'linear-gradient(135deg, #8f7558 0%, #2f6f51 100%)',
