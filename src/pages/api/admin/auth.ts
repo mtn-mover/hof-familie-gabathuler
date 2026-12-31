@@ -1,9 +1,9 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { isAdminAuthorized, rateLimit } from '@/lib/apiHelpers'
+import { requireAdmin } from '@/lib/apiHelpers'
 
 type AuthResponse = {
   success: boolean
-  message?: string
+  error?: string
 }
 
 export default async function handler(
@@ -11,18 +11,10 @@ export default async function handler(
   res: NextApiResponse<AuthResponse>
 ) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ success: false, message: 'Method not allowed' })
+    return res.status(405).json({ success: false, error: 'Method not allowed' })
   }
 
-  if (!(await rateLimit(req, 'admin-auth', 10, 900))) {
-    return res
-      .status(429)
-      .json({ success: false, message: 'Zu viele Versuche. Bitte warten Sie 15 Minuten.' })
-  }
-
-  if (isAdminAuthorized(req.body?.password)) {
+  if (await requireAdmin(req, res, req.body?.password)) {
     return res.status(200).json({ success: true })
   }
-
-  return res.status(401).json({ success: false, message: 'Falsches Passwort' })
 }

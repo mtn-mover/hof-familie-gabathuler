@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { kv } from '@vercel/kv'
-import { isAdminAuthorized, withTimeout } from '@/lib/apiHelpers'
+import { requireAdmin, withTimeout } from '@/lib/apiHelpers'
 
 export type Preise = {
   mischpaketProKg: number
@@ -90,9 +90,7 @@ export default async function handler(
     if (req.method === 'POST') {
       const { password, preise } = req.body
 
-      if (!isAdminAuthorized(password)) {
-        return res.status(401).json({ error: 'Nicht autorisiert' })
-      }
+      if (!(await requireAdmin(req, res, password))) return
 
       const sanitized = sanitizePreise(preise)
       if (!sanitized) {

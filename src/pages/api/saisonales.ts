@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { kv } from '@vercel/kv'
-import { isAdminAuthorized, clip, withTimeout } from '@/lib/apiHelpers'
+import { requireAdmin, clip, withTimeout } from '@/lib/apiHelpers'
 
 export type SaisonalesProdukt = {
   id: string
@@ -33,9 +33,7 @@ export default async function handler(
     if (req.method === 'POST') {
       const { password, saisonales } = req.body
 
-      if (!isAdminAuthorized(password)) {
-        return res.status(401).json({ error: 'Nicht autorisiert' })
-      }
+      if (!(await requireAdmin(req, res, password))) return
 
       if (!Array.isArray(saisonales) || saisonales.length > 50) {
         return res.status(400).json({ error: 'Ungültige Daten' })
