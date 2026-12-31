@@ -7,7 +7,7 @@ import Footer from './Footer'
 // The bare domain redirects here, so search engines must be given this address
 const SITE_URL = 'https://www.hof-gabathuler.ch'
 
-// Business facts for Google & Co. Opening hours are left out until the farm confirms them
+// Business facts for Google & Co. 00:00 to 23:59 is how Google expects "open 24 hours"
 const hofladenDaten = {
   '@context': 'https://schema.org',
   '@type': 'Store',
@@ -25,6 +25,12 @@ const hofladenDaten = {
     addressLocality: 'Fläsch',
     addressRegion: 'GR',
     addressCountry: 'CH',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
   },
   currenciesAccepted: 'CHF',
   paymentAccepted: 'Bar, TWINT',
