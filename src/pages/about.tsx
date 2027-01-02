@@ -529,7 +529,7 @@ export default function AboutPage() {
             {[
               { src: '/images/2026/kalb-trinkt.jpg', alt: 'Kalb trinkt bei der Mutterkuh' },
               { src: '/images/2026/viehtrieb-wald.jpg', alt: 'Unterwegs mit der Herde' },
-              { src: '/images/farm/Kuh mit Mann.jpg', alt: 'Josef Gabathuler mit einer Kuh' },
+              { src: '/images/farm/Kuh mit Mann.jpg', alt: 'Stier auf der Weide' },
               { src: '/images/2026/herde-unter-felswand.jpg', alt: 'Unsere Herde vor der Felswand' },
               { src: '/images/2026/strohballen.jpg', alt: 'Strohernte mit Traktor und Ballenwagen' },
               { src: '/images/2026/herde-auf-der-weide.jpg', alt: 'Mutterkühe und Kälber auf der Weide' },
