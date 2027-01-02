@@ -76,7 +76,7 @@ const philosophie = [
 const fotos: Foto[] = [
   { src: '/images/2026/viehtrieb-wald.jpg', alt: 'Unterwegs mit der Herde' },
   { src: '/images/2026/getreideernte-traktor.jpg', alt: 'Getreideernte mit den Traktoren', quer: true },
-  { src: '/images/farm/Kuh mit Mann.jpg', alt: 'Josef Gabathuler mit einer Kuh' },
+  { src: '/images/farm/Kuh mit Mann.jpg', alt: 'Stier auf der Weide' },
   { src: '/images/2026/herde-auf-der-weide.jpg', alt: 'Mutterkühe und Kälber auf der Weide', quer: true },
   { src: '/images/2026/herde-unter-felswand.jpg', alt: 'Unsere Herde vor der Felswand' },
   { src: '/images/2026/kartoffelernte.jpg', alt: 'Kartoffelernte auf dem Feld' },
