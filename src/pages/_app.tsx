@@ -1,22 +1,18 @@
 import type { AppProps } from 'next/app'
-import { Inter, Merriweather } from 'next/font/google'
+import { Merriweather, Merriweather_Sans } from 'next/font/google'
 import '@/styles/globals.css'
 
 // Self-hosted at build time: visitors never contact Google for fonts
-const inter = Inter({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'] })
-const merriweather = Merriweather({
-  subsets: ['latin'],
-  weight: ['300', '400', '700', '900'],
-  style: ['normal', 'italic'],
-})
+const merriweather = Merriweather({ subsets: ['latin'], weight: 'variable' })
+const merriweatherSans = Merriweather_Sans({ subsets: ['latin'], weight: 'variable' })
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <>
       <style jsx global>{`
         :root {
-          --font-inter: ${inter.style.fontFamily};
           --font-merriweather: ${merriweather.style.fontFamily};
+          --font-merriweather-sans: ${merriweatherSans.style.fontFamily};
         }
       `}</style>
       <Component {...pageProps} />

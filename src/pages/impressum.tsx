@@ -1,20 +1,17 @@
 import Layout from '@/components/Layout'
+import SeitenKopf from '@/components/SeitenKopf'
 import { ProtectedEmailLink, ProtectedPhoneLink } from '@/components/ProtectedContact'
 
 export default function ImpressumPage() {
   return (
     <Layout title="Impressum" description="Impressum von Hof Familie Gabathuler in Fläsch.">
-      <section className="bg-hero-gradient py-20">
-        <div className="container-custom text-center">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold text-white">Impressum</h1>
-        </div>
-      </section>
+      <SeitenKopf titel="Impressum" />
 
-      <section className="section bg-white">
-        <div className="container-custom max-w-3xl">
-          <div className="space-y-8 text-primary-700">
+      <section className="pt-10 pb-16 md:pt-12 md:pb-24">
+        <div className="container-custom">
+          <div className="fliesstext space-y-10 max-w-2xl">
             <div>
-              <h2 className="font-serif text-xl font-bold text-primary-800 mb-3">
+              <h2 className="font-sans text-lg font-medium text-tinte mb-2">
                 Betreiber dieser Website
               </h2>
               <p>
@@ -29,19 +26,19 @@ export default function ImpressumPage() {
             </div>
 
             <div>
-              <h2 className="font-serif text-xl font-bold text-primary-800 mb-3">Kontakt</h2>
+              <h2 className="font-sans text-lg font-medium text-tinte mb-2">Kontakt</h2>
               <p>
                 Telefon:{' '}
-                <ProtectedPhoneLink className="text-secondary-600 hover:text-secondary-700" />
+                <ProtectedPhoneLink className="textlink" />
                 <br />
                 E-Mail:{' '}
-                <ProtectedEmailLink className="text-secondary-600 hover:text-secondary-700" />
+                <ProtectedEmailLink className="textlink" />
               </p>
             </div>
 
             <div>
-              <h2 className="font-serif text-xl font-bold text-primary-800 mb-3">Haftungsausschluss</h2>
-              <p className="leading-relaxed">
+              <h2 className="font-sans text-lg font-medium text-tinte mb-2">Haftungsausschluss</h2>
+              <p>
                 Die Inhalte dieser Website wurden mit grösstmöglicher Sorgfalt erstellt. Für die
                 Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernehmen wir jedoch keine
                 Gewähr. Preisangaben sind unverbindlich; massgebend ist der bei der Auslieferung
@@ -50,8 +47,8 @@ export default function ImpressumPage() {
             </div>
 
             <div>
-              <h2 className="font-serif text-xl font-bold text-primary-800 mb-3">Urheberrecht</h2>
-              <p className="leading-relaxed">
+              <h2 className="font-sans text-lg font-medium text-tinte mb-2">Urheberrecht</h2>
+              <p>
                 Die auf dieser Website veröffentlichten Inhalte und Bilder unterliegen dem
                 Urheberrecht. Eine Verwendung ausserhalb dieser Website ist nur mit vorheriger
                 schriftlicher Zustimmung gestattet.

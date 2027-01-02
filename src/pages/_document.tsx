@@ -9,9 +9,9 @@ export default function Document() {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
         {/* Theme Color */}
-        <meta name="theme-color" content="#418b68" />
+        <meta name="theme-color" content="#f8f5ee" />
       </Head>
-      <body className="bg-primary-50">
+      <body className="bg-papier">
         <Main />
         <NextScript />
       </body>

@@ -1,7 +1,8 @@
 import { useState, useEffect, FormEvent, useMemo } from 'react'
-import { motion } from 'framer-motion'
 import Layout from '@/components/Layout'
 import HaeufigeFragen, { type Frage } from '@/components/HaeufigeFragen'
+import { Haken, Plus, Schliessen } from '@/components/Icons'
+import SeitenKopf from '@/components/SeitenKopf'
 import { portionsGramm, portionsgroessen, standardPortion } from '@/lib/portionen'
 import type { Termin } from './api/termine'
 import type { Preise } from './api/preise'
@@ -276,39 +277,16 @@ export default function BestellenPage() {
   if (submitStatus === 'success') {
     return (
       <Layout title="Bestellung gesendet" description="Ihre Bestellung wurde erfolgreich gesendet">
-        <section className="section bg-white min-h-[60vh] flex items-center">
-          <div className="container-custom text-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="max-w-lg mx-auto"
-            >
-              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg
-                  className="w-10 h-10 text-green-500"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              </div>
-              <h1 className="font-serif text-3xl font-bold text-primary-800 mb-4">
-                Bestellung gesendet!
-              </h1>
-              <p className="text-primary-600 mb-8">
-                Vielen Dank für Ihre Bestellung. Sie erhalten in Kürze eine Bestätigungsmail. Wir
-                werden uns bei Ihnen melden.
-              </p>
-              <button onClick={() => setSubmitStatus('idle')} className="btn-primary">
-                Neue Bestellung
-              </button>
-            </motion.div>
+        <section className="section min-h-[60vh]">
+          <div className="container-custom max-w-3xl" role="status">
+            <h1 className="section-title mb-4">Ihre Bestellung ist bei uns</h1>
+            <p className="fliesstext mb-8 max-w-xl">
+              Vielen Dank für Ihre Bestellung. Sie erhalten in Kürze eine Bestätigungsmail. Wir werden
+              uns bei Ihnen melden.
+            </p>
+            <button onClick={() => setSubmitStatus('idle')} className="btn-secondary">
+              Neue Bestellung
+            </button>
           </div>
         </section>
       </Layout>
@@ -320,39 +298,27 @@ export default function BestellenPage() {
       title="Rindfleisch bestellen ab Hof"
       description="Rindfleisch aus Mutterkuhhaltung online bestellen: Mischpakete mit 10, 15 oder 20 kg oder einzelne Stücke. Abholung in Fläsch oder Lieferung im Umkreis von 20 km."
     >
-      {/* Hero */}
-      <section className="bg-hero-gradient py-20">
-        <div className="container-custom text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold text-white mb-4">
-              Rindfleisch bestellen
-            </h1>
-            <p className="text-white/80 text-lg max-w-2xl mx-auto">
-              Frisches Rindfleisch aus Mutterkuhhaltung direkt vom Hof
-            </p>
-            <p className="text-white/60 text-sm mt-3 max-w-2xl mx-auto">
-              Auslieferung im Umkreis von 20 km – ansonsten Abholung auf dem Betrieb.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <SeitenKopf titel="Rindfleisch bestellen">
+        <p>Frisches Rindfleisch aus Mutterkuhhaltung, direkt vom Hof.</p>
+        <p>Auslieferung im Umkreis von 20 km, ansonsten Abholung auf dem Betrieb.</p>
+      </SeitenKopf>
 
       {/* Form */}
-      <section className="section bg-white">
-        <div className="container-custom max-w-4xl">
+      <section className="pt-10 md:pt-12">
+        <div className="container-custom">
           <form onSubmit={handleSubmit}>
             {/* Locked until the page is live, otherwise early input would be lost */}
-            <fieldset disabled={isLoading} className="space-y-10 min-w-0">
+            <fieldset disabled={isLoading} className="space-y-6 min-w-0 max-w-4xl">
             {/* Liefertermin */}
-            <div className="bg-primary-50 rounded-2xl p-6 md:p-8">
-              <h2 className="font-serif text-xl font-bold text-primary-800 mb-2">
-                Liefertermin <span className="text-red-500">*</span>
+            <div className="bg-karte border border-linie rounded-2xl p-5 md:p-8">
+              <h2 className="font-serif text-[1.375rem] leading-7 text-tinte mb-2">
+                Liefertermin <span className="text-tinte-matt">*</span>
               </h2>
-              <p className="text-primary-600 mb-6">Bitte wählen Sie einen Termin aus:</p>
+              <p className="text-tinte-weich mb-6">Bitte wählen Sie einen Termin aus:</p>
               {isLoading ? (
-                <p className="text-primary-600">Termine werden geladen …</p>
+                <p className="text-tinte-weich">Termine werden geladen …</p>
               ) : termine.filter((t) => t.status === 'aktiv').length === 0 ? (
-                <p className="text-primary-600">
+                <p className="text-tinte-weich">
                   Aktuell sind keine Termine verfügbar. Bitte kontaktieren Sie uns.
                 </p>
               ) : (
@@ -363,12 +329,12 @@ export default function BestellenPage() {
                     return (
                       <label
                         key={termin.id}
-                        className={`flex items-center gap-3 p-4 rounded-xl border-2 transition-all ${
+                        className={`relative flex flex-col items-center justify-center min-h-[56px] px-12 py-3 text-center rounded-[10px] border transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-secondary-600 has-[:focus-visible]:ring-offset-2 ${
                           isAusverkauft
-                            ? 'border-primary-200 bg-primary-100 cursor-not-allowed opacity-60'
+                            ? 'border-linie bg-ton cursor-not-allowed'
                             : isSelected
-                              ? 'border-secondary-500 bg-secondary-50 cursor-pointer shadow-md'
-                              : 'border-primary-200 hover:border-secondary-300 hover:bg-white cursor-pointer'
+                              ? 'border-secondary-600 ring-1 ring-secondary-600 bg-secondary-50 cursor-pointer'
+                              : 'border-tinte/25 bg-white hover:border-tinte/50 cursor-pointer'
                         }`}
                       >
                         <input
@@ -383,12 +349,12 @@ export default function BestellenPage() {
                         />
                         {/* Radio circle indicator */}
                         <span
-                          className={`flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                          className={`absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full border flex items-center justify-center ${
                             isAusverkauft
-                              ? 'border-primary-300 bg-primary-200'
+                              ? 'border-linie'
                               : isSelected
-                                ? 'border-secondary-500 bg-secondary-500'
-                                : 'border-primary-300 bg-white'
+                                ? 'border-secondary-600 bg-secondary-600'
+                                : 'border-tinte/40 bg-white'
                           }`}
                         >
                           {isSelected && !isAusverkauft && (
@@ -396,14 +362,14 @@ export default function BestellenPage() {
                           )}
                         </span>
                         <span
-                          className={`font-medium flex-grow ${
-                            isAusverkauft ? 'text-primary-400 line-through' : 'text-primary-800'
+                          className={`font-medium ${
+                            isAusverkauft ? 'text-tinte-matt line-through' : 'text-tinte'
                           }`}
                         >
                           {termin.name}
                         </span>
                         {isAusverkauft && (
-                          <span className="text-xs font-semibold text-red-500 bg-red-100 px-2 py-1 rounded-full">
+                          <span className="text-sm text-tinte-matt">
                             ausverkauft
                           </span>
                         )}
@@ -415,23 +381,23 @@ export default function BestellenPage() {
             </div>
 
             {/* Mischpaket */}
-            <div className="bg-primary-50 rounded-2xl p-6 md:p-8">
-              <h2 className="font-serif text-xl font-bold text-primary-800 mb-2">Mischpaket</h2>
-              <p className="text-primary-600 mb-6">
+            <div className="bg-karte border border-linie rounded-2xl p-5 md:p-8">
+              <h2 className="font-serif text-[1.375rem] leading-7 text-tinte mb-2">Mischpaket</h2>
+              <p className="text-tinte-weich mb-6">
                 Wählen Sie eine Paketgrösse aus:
                 {preise && ` (CHF ${preise.mischpaketProKg.toFixed(2)}/kg)`}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {['10', '15', '20'].map((size) => {
                   const isSelected = formData.mischpaketGroesse === size
                   return (
                     <label
                       key={size}
-                      className={`relative flex flex-col items-center p-5 rounded-xl border-2 cursor-pointer transition-all ${
+                      className={`relative flex flex-col items-center p-5 text-center rounded-[10px] border cursor-pointer transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-secondary-600 has-[:focus-visible]:ring-offset-2 ${
                         isSelected
-                          ? 'border-secondary-500 bg-secondary-50 shadow-md'
-                          : 'border-primary-200 hover:border-secondary-300 hover:bg-white'
+                          ? 'border-secondary-600 ring-1 ring-secondary-600 bg-secondary-50'
+                          : 'border-tinte/25 bg-white hover:border-tinte/50'
                       }`}
                     >
                       <input
@@ -444,25 +410,11 @@ export default function BestellenPage() {
                       />
                       {/* Checkmark when selected */}
                       {isSelected && (
-                        <span className="absolute top-2 right-2 w-6 h-6 bg-secondary-500 rounded-full flex items-center justify-center">
-                          <svg
-                            className="w-4 h-4 text-white"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={3}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </span>
+                        <Haken className="absolute top-4 right-4 text-secondary-600" />
                       )}
-                      <span className="text-2xl font-bold text-primary-800">{size} kg</span>
+                      <span className="font-serif text-2xl leading-8 text-tinte">{size} kg</span>
                       {preise && (
-                        <span className="text-secondary-600 font-medium">
+                        <span className="text-tinte-weich tabular-nums">
                           CHF {(parseInt(size) * preise.mischpaketProKg).toFixed(0)}
                         </span>
                       )}
@@ -474,17 +426,17 @@ export default function BestellenPage() {
               {formData.mischpaketGroesse && (
                 <>
                   {/* Inhalt - Dynamic based on package size */}
-                  <div className="bg-white rounded-xl p-4 mb-6">
-                    <h4 className="font-medium text-primary-700 mb-3">
-                      Inhalt {formData.mischpaketGroesse}kg-Paket (ca.):
-                    </h4>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm text-primary-600">
+                  <div className="border-t border-linie pt-5 my-6">
+                    <h3 className="font-medium text-tinte mb-3">
+                      Inhalt {formData.mischpaketGroesse}kg-Paket (ca.)
+                    </h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2 text-[15px] text-tinte-weich tabular-nums">
                       {mischpaketInhalt10kg.map((item) => {
                         const multiplier = parseInt(formData.mischpaketGroesse || '10') / 10
                         const amount = (item.kg * multiplier).toFixed(1)
                         return (
                           <div key={item.name}>
-                            <span className="font-medium">{amount} kg</span> {item.name}
+                            <span className="text-tinte">{amount} kg</span> {item.name}
                           </div>
                         )
                       })}
@@ -493,67 +445,52 @@ export default function BestellenPage() {
 
                   {/* Portionsgrösse Dropdown */}
                   <div className="mb-6">
-                    <label className="block text-sm font-medium text-primary-700 mb-2">
+                    <label className="feld-name">
                       Gewünschte Portionsgrösse
                     </label>
                     <select
                       value={formData.portionsgroesse}
                       onChange={(e) => updateField('portionsgroesse', e.target.value)}
-                      className="w-full max-w-xs px-4 py-3 rounded-xl border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 bg-white"
+                      className="feld max-w-xs"
                     >
-                      <option value="">Bitte wählen...</option>
+                      <option value="">Bitte wählen</option>
                       {portionsgroessen.map((option) => (
                         <option key={option} value={option}>
                           {option}
                         </option>
                       ))}
                     </select>
-                    <p className="text-sm text-primary-500 mt-2">
+                    <p className="text-sm text-tinte-matt mt-2">
                       Frei wählbar von 150 bis 1000 g. Richtwert: 250 g reichen für 2 Personen.
                     </p>
                   </div>
 
                   {/* Sonderwünsche - Improved Display */}
-                  <div className="bg-accent-50 border border-accent-200 rounded-xl p-5">
-                    <div className="flex items-center gap-2 mb-4">
-                      <svg
-                        className="w-5 h-5 text-accent-600"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
-                        />
-                      </svg>
-                      <h4 className="font-semibold text-primary-800">Sonderwünsche (optional)</h4>
-                    </div>
+                  <div className="border-t border-linie pt-5">
+                    <h3 className="font-medium text-tinte mb-4">Sonderwünsche (optional)</h3>
 
                     <div className="space-y-4">
                       {/* Sonderwunsch 1: Mehr Gehacktes */}
-                      <label className="flex items-start gap-3 p-3 bg-white rounded-lg cursor-pointer hover:bg-primary-50 transition-colors">
+                      <label className="flex items-start gap-3 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={formData.mehrGehacktes}
                           onChange={(e) => updateField('mehrGehacktes', e.target.checked)}
-                          className="w-5 h-5 mt-0.5 rounded border-primary-300 text-secondary-500 focus:ring-secondary-500"
+                          className="w-5 h-5 mt-0.5 accent-secondary-600"
                         />
                         <div>
-                          <span className="font-medium text-primary-800">Mehr Gehacktes</span>
-                          <p className="text-sm text-primary-500">
+                          <span className="text-tinte">Mehr Gehacktes</span>
+                          <p className="text-sm text-tinte-matt">
                             Anstelle von Siedfleisch mehr Gehacktes
                           </p>
                         </div>
                       </label>
 
                       {/* Sonderwunsch 2: Braten aufteilen */}
-                      <div className="p-3 bg-white rounded-lg">
+                      <div>
                         <div className="mb-3">
-                          <span className="font-medium text-primary-800">Braten aufteilen</span>
-                          <p className="text-sm text-primary-500">
+                          <span className="text-tinte">Braten aufteilen</span>
+                          <p className="text-sm text-tinte-matt">
                             Wählen Sie, wie der Braten aufgeteilt werden soll
                           </p>
                         </div>
@@ -561,17 +498,17 @@ export default function BestellenPage() {
                           {bratenOptionen.map((option) => (
                             <label
                               key={option}
-                              className={`flex items-center gap-2 px-3 py-2 rounded-lg border cursor-pointer transition-colors ${
+                              className={`flex items-center gap-2 h-11 px-3 rounded-lg border bg-white cursor-pointer transition-colors duration-150 ${
                                 formData.bratenAufteilung?.includes(option)
-                                  ? 'border-secondary-500 bg-secondary-50 text-secondary-700'
-                                  : 'border-primary-200 hover:border-primary-300 text-primary-600'
+                                  ? 'border-secondary-600 text-tinte'
+                                  : 'border-tinte/25 hover:border-tinte/50 text-tinte-weich'
                               }`}
                             >
                               <input
                                 type="checkbox"
                                 checked={formData.bratenAufteilung?.includes(option) || false}
                                 onChange={() => toggleBratenOption(option)}
-                                className="w-4 h-4 rounded border-primary-300 text-secondary-500 focus:ring-secondary-500"
+                                className="w-4 h-4 accent-secondary-600"
                               />
                               <span className="text-sm">{option}</span>
                             </label>
@@ -585,11 +522,11 @@ export default function BestellenPage() {
             </div>
 
             {/* Einzelbestellungen - New Dropdown-based Design */}
-            <div className="bg-primary-50 rounded-2xl p-6 md:p-8">
-              <h2 className="font-serif text-xl font-bold text-primary-800 mb-2">
+            <div className="bg-karte border border-linie rounded-2xl p-5 md:p-8">
+              <h2 className="font-serif text-[1.375rem] leading-7 text-tinte mb-2">
                 Einzelne Fleischstücke (optional)
               </h2>
-              <p className="text-primary-600 mb-6">
+              <p className="text-tinte-weich mb-6">
                 Zusätzlich oder anstelle eines Mischpakets
               </p>
 
@@ -602,12 +539,12 @@ export default function BestellenPage() {
                     return (
                       <div
                         key={index}
-                        className="bg-white rounded-xl p-4 border border-primary-100"
+                        className="rounded-[10px] p-4 border border-linie bg-papier"
                       >
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
                           {/* Fleischstück Dropdown */}
                           <div className="sm:col-span-4">
-                            <label className="text-xs font-medium text-primary-500 mb-1 block">
+                            <label className="feld-name">
                               Fleischstück
                             </label>
                             <select
@@ -615,9 +552,9 @@ export default function BestellenPage() {
                               onChange={(e) =>
                                 updateEinzelItem(index, 'fleischstueck', e.target.value)
                               }
-                              className="w-full px-3 py-2 rounded-lg border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 bg-white"
+                              className="feld"
                             >
-                              <option value="">Bitte wählen...</option>
+                              <option value="">Bitte wählen</option>
                               {fleischstuecke.map((f) => (
                                 <option key={f.key} value={f.label}>
                                   {f.label}{' '}
@@ -630,7 +567,7 @@ export default function BestellenPage() {
 
                           {/* Portionen */}
                           <div className="sm:col-span-2">
-                            <label className="text-xs font-medium text-primary-500 mb-1 block">
+                            <label className="feld-name">
                               Anzahl
                             </label>
                             <input
@@ -651,13 +588,13 @@ export default function BestellenPage() {
                                   updateEinzelItem(index, 'portionen', 1)
                                 }
                               }}
-                              className="w-full px-3 py-2 rounded-lg border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500"
+                              className="feld"
                             />
                           </div>
 
                           {/* Portionsgrösse */}
                           <div className="sm:col-span-3">
-                            <label className="text-xs font-medium text-primary-500 mb-1 block">
+                            <label className="feld-name">
                               Portionsgrösse
                             </label>
                             <select
@@ -665,7 +602,7 @@ export default function BestellenPage() {
                               onChange={(e) =>
                                 updateEinzelItem(index, 'portionsgroesse', e.target.value)
                               }
-                              className="w-full px-3 py-2 rounded-lg border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 bg-white"
+                              className="feld"
                             >
                               {portionsgroessen.map((option) => (
                                 <option key={option} value={option}>
@@ -678,29 +615,18 @@ export default function BestellenPage() {
                           {/* Price & Remove */}
                           <div className="sm:col-span-3 flex items-center justify-between sm:justify-end gap-3">
                             {item.fleischstueck && (
-                              <span className="font-semibold text-secondary-600">
+                              <span className="font-medium text-tinte tabular-nums">
                                 CHF {itemTotal.toFixed(2)}
                               </span>
                             )}
                             <button
                               type="button"
                               onClick={() => removeEinzelItem(index)}
-                              className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                              className="w-11 h-11 inline-flex items-center justify-center rounded-lg text-tinte-weich hover:bg-ton transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-600"
                               title="Entfernen"
+                              aria-label="Fleischstück entfernen"
                             >
-                              <svg
-                                className="w-5 h-5"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                />
-                              </svg>
+                              <Schliessen />
                             </button>
                           </div>
                         </div>
@@ -714,107 +640,100 @@ export default function BestellenPage() {
               <button
                 type="button"
                 onClick={addEinzelItem}
-                className="flex items-center gap-2 px-4 py-3 bg-white border-2 border-dashed border-primary-300 rounded-xl text-primary-600 hover:border-secondary-400 hover:text-secondary-600 transition-colors w-full justify-center"
+                className="btn-secondary w-full sm:w-auto"
               >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
+                <Plus />
                 Fleischstück hinzufügen
               </button>
             </div>
 
             {/* Total */}
             {totals.gesamt > 0 && (
-              <div className="bg-secondary-50 border-2 border-secondary-200 rounded-2xl p-6 md:p-8">
-                <h2 className="font-serif text-xl font-bold text-primary-800 mb-4">
+              <div className="bg-ton rounded-2xl p-5 md:p-8 tabular-nums">
+                <h2 className="font-serif text-[1.375rem] leading-7 text-tinte mb-4">
                   Geschätztes Total
                 </h2>
                 <div className="space-y-2">
                   {totals.mischpaket > 0 && (
-                    <div className="flex justify-between text-primary-700">
+                    <div className="flex justify-between gap-4 text-tinte-weich">
                       <span>Mischpaket ({formData.mischpaketGroesse} kg)</span>
                       <span>CHF {totals.mischpaket.toFixed(2)}</span>
                     </div>
                   )}
                   {totals.einzelstuecke > 0 && (
-                    <div className="flex justify-between text-primary-700">
+                    <div className="flex justify-between gap-4 text-tinte-weich">
                       <span>Einzelne Fleischstücke</span>
                       <span>CHF {totals.einzelstuecke.toFixed(2)}</span>
                     </div>
                   )}
-                  <div className="border-t border-secondary-300 pt-2 mt-2">
-                    <div className="flex justify-between text-lg font-bold text-primary-800">
+                  <div className="border-t border-linie pt-3 mt-3">
+                    <div className="flex justify-between gap-4 text-lg font-medium text-tinte">
                       <span>Total (ca.)</span>
                       <span>CHF {totals.gesamt.toFixed(2)}</span>
                     </div>
                   </div>
                 </div>
-                <p className="text-sm text-primary-500 mt-4">
-                  * Der endgültige Preis kann je nach tatsächlichem Gewicht leicht abweichen.
+                <p className="text-sm text-tinte-matt mt-4">
+                  Der endgültige Preis kann je nach tatsächlichem Gewicht leicht abweichen.
                 </p>
               </div>
             )}
 
             {/* Kundendaten */}
-            <div className="bg-primary-50 rounded-2xl p-6 md:p-8">
-              <h2 className="font-serif text-xl font-bold text-primary-800 mb-6">Ihre Daten</h2>
+            <div className="bg-karte border border-linie rounded-2xl p-5 md:p-8">
+              <h2 className="font-serif text-[1.375rem] leading-7 text-tinte mb-6">Ihre Daten</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-primary-700 mb-2">
-                    Name <span className="text-red-500">*</span>
+                  <label className="feld-name">
+                    Name <span className="text-tinte-matt">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => updateField('name', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500"
+                    className="feld"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-primary-700 mb-2">
-                    E-Mail <span className="text-red-500">*</span>
+                  <label className="feld-name">
+                    E-Mail <span className="text-tinte-matt">*</span>
                   </label>
                   <input
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => updateField('email', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500"
+                    className="feld"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-primary-700 mb-2">Adresse</label>
+                  <label className="feld-name">Adresse</label>
                   <input
                     type="text"
                     value={formData.adresse}
                     onChange={(e) => updateField('adresse', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500"
+                    className="feld"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-primary-700 mb-2">
+                  <label className="feld-name">
                     PLZ / Ort
                   </label>
                   <input
                     type="text"
                     value={formData.plzOrt}
                     onChange={(e) => updateField('plzOrt', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500"
+                    className="feld"
                   />
                 </div>
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-primary-700 mb-2">Telefon</label>
+                  <label className="feld-name">Telefon</label>
                   <input
                     type="tel"
                     value={formData.telefon}
                     onChange={(e) => updateField('telefon', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500"
+                    className="feld"
                   />
                 </div>
                 {/* Honeypot — hidden from real users, bots fill it */}
@@ -831,7 +750,7 @@ export default function BestellenPage() {
                   />
                 </div>
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-primary-700 mb-2">
+                  <label className="feld-name">
                     Mitteilung (optional)
                   </label>
                   <textarea
@@ -839,26 +758,26 @@ export default function BestellenPage() {
                     onChange={(e) => updateField('mitteilung', e.target.value)}
                     placeholder="Haben Sie besondere Wünsche oder Anmerkungen?"
                     rows={3}
-                    className="w-full px-4 py-3 rounded-xl border border-primary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 resize-none"
+                    className="feld"
                   />
                 </div>
               </div>
             </div>
 
             {/* Submit */}
-            <div className="text-center">
-              <p className="text-sm text-primary-500 mb-4">
-                Auslieferung im Umkreis von 20 km – ansonsten Abholung auf dem Betrieb.
+            <div>
+              <p className="text-sm text-tinte-matt mb-4">
+                Auslieferung im Umkreis von 20 km, ansonsten Abholung auf dem Betrieb.
               </p>
-              {submitStatus === 'error' && <p className="text-red-500 mb-4">{errorMessage}</p>}
+              {submitStatus === 'error' && <p role="alert" className="text-red-800 mb-4">{errorMessage}</p>}
               <button
                 type="submit"
                 disabled={isSubmitting || termine.filter((t) => t.status === 'aktiv').length === 0}
-                className="btn-primary text-lg px-12 py-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-primary w-full sm:w-auto sm:px-8"
               >
-                {isSubmitting ? 'Wird gesendet...' : 'Bestellung absenden'}
+                {isSubmitting ? 'Wird gesendet …' : 'Bestellung absenden'}
               </button>
-              <p className="text-sm text-primary-500 mt-4">
+              <p className="text-sm text-tinte-matt mt-4">
                 Sie erhalten eine Bestätigungsmail nach dem Absenden.
               </p>
             </div>
@@ -867,7 +786,7 @@ export default function BestellenPage() {
         </div>
       </section>
 
-      <HaeufigeFragen fragen={fragen} className="bg-primary-50" />
+      <HaeufigeFragen fragen={fragen} />
     </Layout>
   )
 }

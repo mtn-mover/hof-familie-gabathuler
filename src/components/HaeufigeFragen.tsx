@@ -1,5 +1,5 @@
 import Head from 'next/head'
-import Link from 'next/link'
+import AnkerLink from './AnkerLink'
 
 export interface Frage {
   frage: string
@@ -9,11 +9,10 @@ export interface Frage {
 
 interface HaeufigeFragenProps {
   fragen: Frage[]
-  className?: string
 }
 
 // Plain visible text on purpose: search engines and AI assistants quote what they can read here
-export default function HaeufigeFragen({ fragen, className = 'bg-white' }: HaeufigeFragenProps) {
+export default function HaeufigeFragen({ fragen }: HaeufigeFragenProps) {
   const faqDaten = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -25,7 +24,7 @@ export default function HaeufigeFragen({ fragen, className = 'bg-white' }: Haeuf
   }
 
   return (
-    <section id="fragen" className={`section scroll-mt-20 ${className}`}>
+    <section id="fragen" className="section scroll-mt-16">
       <Head>
         <script
           key="faq"
@@ -33,25 +32,17 @@ export default function HaeufigeFragen({ fragen, className = 'bg-white' }: Haeuf
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqDaten) }}
         />
       </Head>
-      <div className="container-custom max-w-4xl">
-        <div className="text-center mb-10">
-          <span className="inline-block text-secondary-600 font-medium text-sm tracking-wider uppercase mb-4">
-            Gut zu wissen
-          </span>
-          <h2 className="section-title">Häufige Fragen</h2>
-        </div>
-        <div className="divide-y divide-primary-200">
+      <div className="container-custom grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <h2 className="section-title lg:col-span-4">Häufige Fragen</h2>
+        <div className="lg:col-span-8 border-b border-linie">
           {fragen.map(({ frage, antwort, link }) => (
-            <div key={frage} className="py-6 first:pt-0 last:pb-0">
-              <h3 className="font-serif text-xl font-semibold text-primary-800 mb-2">{frage}</h3>
-              <p className="text-primary-600 leading-relaxed">{antwort}</p>
+            <div key={frage} className="border-t border-linie py-6">
+              <h3 className="text-lg font-medium text-tinte mb-2">{frage}</h3>
+              <p className="fliesstext max-w-2xl">{antwort}</p>
               {link && (
-                <Link
-                  href={link.href}
-                  className="inline-block mt-2 font-medium text-secondary-600 hover:text-secondary-700 underline underline-offset-4"
-                >
+                <AnkerLink href={link.href} className="textlink mt-3">
                   {link.text}
-                </Link>
+                </AnkerLink>
               )}
             </div>
           ))}

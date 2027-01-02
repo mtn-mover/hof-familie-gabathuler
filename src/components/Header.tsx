@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Menu, Schliessen } from './Icons'
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -11,208 +11,90 @@ const navItems = [
   { href: '/contact', label: 'Kontakt' },
 ]
 
+const fokus = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-600'
+
 export default function Header() {
   const router = useRouter()
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [istOffen, setIstOffen] = useState(false)
 
-  // Check if link is active
-  const isActive = (href: string) => {
-    if (href === '/') {
-      return router.pathname === '/'
-    }
-    return router.pathname.startsWith(href)
-  }
+  const istAktiv = (href: string) =>
+    href === '/' ? router.pathname === '/' : router.pathname.startsWith(href)
 
+  // Close the mobile menu after a page change
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  // Close mobile menu on resize
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMobileMenuOpen(false)
-      }
-    }
-
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false)
-  }, [router.pathname])
+    const schliessen = () => setIstOffen(false)
+    router.events.on('routeChangeStart', schliessen)
+    return () => router.events.off('routeChangeStart', schliessen)
+  }, [router.events])
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-md py-3'
-          : 'bg-transparent py-5'
-      }`}
-    >
+    <header className="sticky top-0 z-50 bg-papier border-b border-linie">
       <div className="container-custom">
-        <nav className="flex items-center justify-between" aria-label="Hauptnavigation">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 group"
-            aria-label="Hof Gabathuler - Zur Startseite"
-          >
-            <div className="relative">
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-300 ${
-                isScrolled ? 'bg-secondary-500' : 'bg-white/20 backdrop-blur-sm'
-              }`}>
-                <svg
-                  className={`w-6 h-6 transition-colors duration-300 ${
-                    isScrolled ? 'text-white' : 'text-white'
-                  }`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-                  />
-                </svg>
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className={`font-serif text-xl font-bold transition-colors duration-300 ${
-                isScrolled ? 'text-primary-800' : 'text-white'
-              }`}>
-                Hof Gabathuler
-              </span>
-              <span className={`text-xs tracking-wide transition-colors duration-300 ${
-                isScrolled ? 'text-primary-500' : 'text-white/80'
-              }`}>
-                Fläsch, Graubünden
-              </span>
-            </div>
+        <nav
+          className="flex items-center justify-between h-16 lg:h-[72px]"
+          aria-label="Hauptnavigation"
+        >
+          {/* Plain wordmark until the logo of the farm is ready */}
+          <Link href="/" className={`rounded ${fokus}`} aria-label="Hof Gabathuler, zur Startseite">
+            <span className="block font-serif text-lg leading-6 text-tinte">Hof Gabathuler</span>
+            <span className="block text-[13px] leading-4 text-tinte-matt">Fläsch, Graubünden</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
+          <div className="hidden md:flex items-center gap-1 -mr-3">
+            {navItems.map(({ href, label }) => (
               <Link
-                key={item.href}
-                href={item.href}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 relative ${
-                  isScrolled
-                    ? isActive(item.href)
-                      ? 'text-secondary-600 bg-secondary-50'
-                      : 'text-primary-700 hover:text-secondary-600 hover:bg-secondary-50'
-                    : isActive(item.href)
-                      ? 'text-white bg-white/20'
-                      : 'text-white/90 hover:text-white hover:bg-white/10'
+                key={href}
+                href={href}
+                aria-current={istAktiv(href) ? 'page' : undefined}
+                className={`h-9 px-3 pt-0.5 inline-flex items-center rounded-lg text-[15px] transition-colors duration-150 ${fokus} ${
+                  istAktiv(href)
+                    ? 'text-tinte underline decoration-secondary-600 decoration-2 underline-offset-8'
+                    : 'text-tinte-weich hover:text-tinte hover:bg-ton'
                 }`}
               >
-                {item.label}
-                {isActive(item.href) && (
-                  <motion.span
-                    layoutId="activeIndicator"
-                    className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
-                      isScrolled ? 'bg-secondary-500' : 'bg-white'
-                    }`}
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
+                {label}
               </Link>
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 rounded-lg transition-colors duration-200 ${
-              isScrolled
-                ? 'text-primary-800 hover:bg-primary-100'
-                : 'text-white hover:bg-white/10'
-            }`}
-            aria-expanded={isMobileMenuOpen}
+            type="button"
+            onClick={() => setIstOffen(!istOffen)}
+            className={`md:hidden -mr-2 w-11 h-11 inline-flex items-center justify-center rounded-lg text-tinte hover:bg-ton transition-colors duration-150 ${fokus}`}
+            aria-expanded={istOffen}
             aria-controls="mobile-menu"
-            aria-label={isMobileMenuOpen ? 'Menü schliessen' : 'Menü öffnen'}
+            aria-label={istOffen ? 'Menü schliessen' : 'Menü öffnen'}
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              {isMobileMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
+            {istOffen ? <Schliessen /> : <Menu />}
           </button>
         </nav>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="md:hidden bg-white border-t border-primary-100 overflow-hidden"
-          >
-            <div className="container-custom py-4">
-              <div className="flex flex-col gap-1">
-                {navItems.map((item, index) => (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                  >
-                    <Link
-                      href={item.href}
-                      className={`block px-4 py-3 font-medium rounded-lg transition-colors duration-200 ${
-                        isActive(item.href)
-                          ? 'bg-secondary-50 text-secondary-600'
-                          : 'text-primary-700 hover:bg-secondary-50 hover:text-secondary-600'
-                      }`}
-                    >
-                      <span className="flex items-center justify-between">
-                        {item.label}
-                        {isActive(item.href) && (
-                          <span className="w-2 h-2 bg-secondary-500 rounded-full" />
-                        )}
-                      </span>
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {istOffen && (
+        <div
+          id="mobile-menu"
+          className="md:hidden absolute inset-x-0 top-full bg-papier border-y border-linie"
+        >
+          <ul className="container-custom py-3 auftritt">
+            {navItems.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  onClick={() => setIstOffen(false)}
+                  aria-current={istAktiv(href) ? 'page' : undefined}
+                  className={`flex items-center h-12 rounded-lg text-[17px] ${fokus} ${
+                    istAktiv(href)
+                      ? 'text-tinte underline decoration-secondary-600 decoration-2 underline-offset-8'
+                      : 'text-tinte-weich'
+                  }`}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   )
 }
