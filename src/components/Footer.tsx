@@ -30,7 +30,7 @@ export default function Footer() {
             Hof Gabathuler
           </Link>
           <p className="mt-3 max-w-xs">
-            Rindfleisch aus Mutterkuhhaltung, direkt vom Hof in Fläsch.
+            Frische Produkte direkt vom Hof in Fläsch.
           </p>
         </div>
 

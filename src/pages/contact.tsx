@@ -1,5 +1,4 @@
 import { useState, FormEvent } from 'react'
-import Link from 'next/link'
 import Layout from '@/components/Layout'
 import Abschluss from '@/components/Abschluss'
 import Angaben from '@/components/Angaben'
@@ -258,9 +257,6 @@ export default function ContactPage() {
             {phone}
           </a>
         )}
-        <Link href="/bestellen" className="btn-secondary">
-          Online bestellen
-        </Link>
       </Abschluss>
     </Layout>
   )

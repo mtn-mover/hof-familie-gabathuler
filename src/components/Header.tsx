@@ -7,6 +7,7 @@ const navItems = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'Über uns' },
   { href: '/hofladen', label: 'Hofladen' },
+  { href: '/bestellen', label: 'Bestellen' },
   { href: '/contact', label: 'Kontakt' },
 ]
 
@@ -39,7 +40,7 @@ export default function Header() {
             <span className="block text-[13px] leading-4 text-tinte-matt">Fläsch, Graubünden</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-1 -mr-3">
             {navItems.map(({ href, label }) => (
               <Link
                 key={href}
@@ -54,17 +55,6 @@ export default function Header() {
                 {label}
               </Link>
             ))}
-            <Link
-              href="/bestellen"
-              aria-current={istAktiv('/bestellen') ? 'page' : undefined}
-              className={`ml-3 h-9 px-4 pt-0.5 inline-flex items-center justify-center rounded-lg text-[15px] font-medium border transition-colors duration-150 hover:bg-ton ${fokus} ${
-                istAktiv('/bestellen')
-                  ? 'border-secondary-600 text-secondary-600'
-                  : 'border-tinte/25 text-tinte'
-              }`}
-            >
-              Bestellen
-            </Link>
           </div>
 
           <button
@@ -86,7 +76,7 @@ export default function Header() {
           className="md:hidden absolute inset-x-0 top-full bg-papier border-y border-linie"
         >
           <ul className="container-custom py-3 auftritt">
-            {[...navItems, { href: '/bestellen', label: 'Bestellen' }].map(({ href, label }) => (
+            {navItems.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}

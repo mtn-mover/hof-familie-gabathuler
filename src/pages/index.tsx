@@ -10,10 +10,10 @@ const angebote = [
   {
     title: 'Hofladen',
     description:
-      'Rindfleisch, Würste, Alpkäse, Eier und Kartoffeln, je nach Saison. Das Lädeli steht direkt auf dem Hof.',
+      'Alpkäse, Eier, Kartoffeln, Fleisch und Würste, je nach Saison. Das Lädeli steht direkt auf dem Hof.',
     href: '/hofladen',
     linkText: 'Zum Hofladen',
-    bild: { src: '/images/2026/bratwuerste.jpg', alt: 'Rindsbratwürste vom Hof' },
+    bild: { src: '/images/2026/alpkaese.jpg', alt: 'Alpkäse im Käsekeller' },
     breite: 'md:col-span-5',
   },
   {
@@ -42,7 +42,7 @@ const fotos: Foto[] = [
   { src: '/images/farm/Viele Kuehe.jpg', alt: 'Unsere Kuhherde auf der Weide', quer: true },
   { src: '/images/2026/mutterkuh-mit-kalb.jpg', alt: 'Mutterkuh mit ihrem Kalb' },
   { src: '/images/farm/Kuehe auf Alp.jpg', alt: 'Kühe auf der Alp mit Bergpanorama', quer: true },
-  { src: '/images/2026/alpkaese.jpg', alt: 'Alpkäse im Käsekeller', quer: true },
+  { src: '/images/2026/bratwuerste.jpg', alt: 'Rindsbratwürste vom Hof', quer: true },
   { src: '/images/2026/reben-im-herbst.jpg', alt: 'Reife Trauben im Rebberg' },
   { src: '/images/farm/Acker3.jpg', alt: 'Kartoffelpflanzen auf dem Feld', quer: true },
   { src: '/images/hofladen/Hofladen von innen.jpg', alt: 'Unser Hofladen von innen', quer: true },
@@ -54,23 +54,14 @@ export default function Home() {
       {/* Hero: the headline sits in the empty sky of the photo, on small screens above it */}
       <section className="relative overflow-hidden lg:h-[calc(100svh-72px)] lg:min-h-[600px] lg:max-h-[880px]">
         <div className="container-custom relative z-10 pt-12 pb-10 lg:pt-20">
-          <div className="auftritt max-w-[36rem]">
-            <h1 className="text-[2.5rem] leading-[1.08] sm:text-[3.25rem] lg:text-[4rem] lg:leading-[1.05] tracking-[-0.025em] font-normal text-tinte">
-              Rindfleisch <br className="hidden sm:block" />
-              ab Hof in Fläsch
+          <div className="auftritt max-w-[44rem]">
+            <h1 className="text-[clamp(1.625rem,8.2vw,2rem)] leading-[1.15] sm:text-[3rem] lg:text-[3.5rem] lg:leading-[1.1] tracking-[-0.025em] font-normal text-tinte">
+              Willkommen auf dem <br />
+              Hof Familie Gabathuler
             </h1>
             <p className="mt-5 max-w-md lg:max-w-[23rem] xl:max-w-[30rem] text-lg leading-7 text-tinte lg:mt-6">
-              Im Lädeli Tag und Nacht mit Selbstbedienung, oder als Mischpaket auf Bestellung. Von der
-              Familie Gabathuler in der Bündner Herrschaft.
+              Frische Produkte direkt von unserem Hof aus Fläsch, Graubünden (Bündner Herrschaft)
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/bestellen" className="btn-primary">
-                Fleisch bestellen
-              </Link>
-              <Link href="/hofladen" className="btn-secondary">
-                Zum Hofladen
-              </Link>
-            </div>
           </div>
         </div>
         <div className="relative h-[72vw] max-h-[560px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
