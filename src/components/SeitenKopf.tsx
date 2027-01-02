@@ -17,7 +17,7 @@ export default function SeitenKopf({ titel, children, bild }: SeitenKopfProps) {
         }`}
       >
         <div className="lg:col-span-5 auftritt">
-          <h1 className="text-[2.25rem] leading-[1.1] md:text-[3.25rem] md:leading-[1.08] tracking-[-0.02em] font-normal text-tinte">
+          <h1 className="text-[clamp(1.625rem,8.6vw,2.25rem)] leading-[1.1] md:text-[3.25rem] md:leading-[1.08] tracking-[-0.02em] font-normal text-tinte">
             {titel}
           </h1>
           {children && (

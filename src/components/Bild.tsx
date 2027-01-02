@@ -32,7 +32,7 @@ export default function Bild({
 }: BildProps) {
   return (
     <figure className={className}>
-      <div className={`relative overflow-hidden rounded-xl bg-ton ${format}`}>
+      <div className={`bildrahmen relative overflow-hidden rounded-xl bg-ton ${format}`}>
         <Image
           src={src}
           alt={alt}

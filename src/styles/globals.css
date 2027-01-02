@@ -118,3 +118,16 @@
     scroll-behavior: auto;
   }
 }
+
+/* Safari before 15 has no aspect-ratio: without a height the photos would vanish */
+@supports not (aspect-ratio: 1) {
+  .bildrahmen {
+    min-height: 15rem;
+  }
+
+  @media (min-width: 1024px) {
+    .bildrahmen {
+      min-height: 22rem;
+    }
+  }
+}
