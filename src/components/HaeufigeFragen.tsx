@@ -1,5 +1,5 @@
 import Head from 'next/head'
-import Link from 'next/link'
+import AnkerLink from './AnkerLink'
 
 export interface Frage {
   frage: string
@@ -40,9 +40,9 @@ export default function HaeufigeFragen({ fragen }: HaeufigeFragenProps) {
               <h3 className="text-lg font-medium text-tinte mb-2">{frage}</h3>
               <p className="fliesstext max-w-2xl">{antwort}</p>
               {link && (
-                <Link href={link.href} className="textlink mt-3">
+                <AnkerLink href={link.href} className="textlink mt-3">
                   {link.text}
-                </Link>
+                </AnkerLink>
               )}
             </div>
           ))}

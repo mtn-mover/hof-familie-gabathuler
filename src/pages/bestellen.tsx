@@ -329,7 +329,7 @@ export default function BestellenPage() {
                     return (
                       <label
                         key={termin.id}
-                        className={`flex items-center gap-3 min-h-[56px] px-4 py-3 rounded-[10px] border transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-secondary-600 has-[:focus-visible]:ring-offset-2 ${
+                        className={`relative flex flex-col items-center justify-center min-h-[56px] px-12 py-3 text-center rounded-[10px] border transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-secondary-600 has-[:focus-visible]:ring-offset-2 ${
                           isAusverkauft
                             ? 'border-linie bg-ton cursor-not-allowed'
                             : isSelected
@@ -349,7 +349,7 @@ export default function BestellenPage() {
                         />
                         {/* Radio circle indicator */}
                         <span
-                          className={`flex-shrink-0 w-5 h-5 rounded-full border flex items-center justify-center ${
+                          className={`absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full border flex items-center justify-center ${
                             isAusverkauft
                               ? 'border-linie'
                               : isSelected
@@ -362,7 +362,7 @@ export default function BestellenPage() {
                           )}
                         </span>
                         <span
-                          className={`font-medium flex-grow ${
+                          className={`font-medium ${
                             isAusverkauft ? 'text-tinte-matt line-through' : 'text-tinte'
                           }`}
                         >
@@ -394,7 +394,7 @@ export default function BestellenPage() {
                   return (
                     <label
                       key={size}
-                      className={`relative flex flex-col p-5 rounded-[10px] border cursor-pointer transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-secondary-600 has-[:focus-visible]:ring-offset-2 ${
+                      className={`relative flex flex-col items-center p-5 text-center rounded-[10px] border cursor-pointer transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-secondary-600 has-[:focus-visible]:ring-offset-2 ${
                         isSelected
                           ? 'border-secondary-600 ring-1 ring-secondary-600 bg-secondary-50'
                           : 'border-tinte/25 bg-white hover:border-tinte/50'
@@ -410,7 +410,7 @@ export default function BestellenPage() {
                       />
                       {/* Checkmark when selected */}
                       {isSelected && (
-                        <Haken className="absolute top-5 right-5 text-secondary-600" />
+                        <Haken className="absolute top-4 right-4 text-secondary-600" />
                       )}
                       <span className="font-serif text-2xl leading-8 text-tinte">{size} kg</span>
                       {preise && (

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import AnkerLink from '@/components/AnkerLink'
 import Layout from '@/components/Layout'
 import Angaben from '@/components/Angaben'
 import Bild, { Fotoalbum, type Foto } from '@/components/Bild'
@@ -100,10 +101,10 @@ export default function Home() {
                 />
                 <h3 className="mt-5 mb-1 text-lg font-medium text-tinte">{title}</h3>
                 <p className="fliesstext">{description}</p>
-                <Link href={href} className="textlink mt-3">
+                <AnkerLink href={href} className="textlink mt-3">
                   {linkText}
                   <PfeilRechts />
-                </Link>
+                </AnkerLink>
               </div>
             ))}
           </div>
@@ -132,9 +133,9 @@ export default function Home() {
                 Bergwelt. Diese natürliche Aufzucht schmeckt man.
               </p>
             </div>
-            <Link href="/about#geschichte" className="btn-secondary mt-8">
+            <AnkerLink href="/about#geschichte" className="btn-secondary mt-8">
               Unsere Geschichte
-            </Link>
+            </AnkerLink>
           </div>
         </div>
       </section>

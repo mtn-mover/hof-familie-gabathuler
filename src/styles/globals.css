@@ -24,13 +24,19 @@
 @layer components {
   .btn-primary,
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[10px]
+    /* Merriweather Sans sits almost 1px high in its line box, pt-0.5 centres the capitals */
+    @apply inline-flex items-center justify-center gap-2 h-12 px-5 pt-0.5 rounded-[10px]
            text-[15px] font-medium whitespace-nowrap
            transition-[color,background-color,border-color,transform] duration-150
            active:scale-[0.98]
            focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-600
            focus-visible:ring-offset-2 focus-visible:ring-offset-papier
            disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-primary svg,
+  .btn-secondary svg {
+    @apply -mt-0.5;
   }
 
   .btn-primary {

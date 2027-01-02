@@ -45,7 +45,7 @@ export default function Header() {
                 key={href}
                 href={href}
                 aria-current={istAktiv(href) ? 'page' : undefined}
-                className={`h-9 px-3 inline-flex items-center rounded-lg text-[15px] transition-colors duration-150 ${fokus} ${
+                className={`h-9 px-3 pt-0.5 inline-flex items-center rounded-lg text-[15px] transition-colors duration-150 ${fokus} ${
                   istAktiv(href)
                     ? 'text-tinte underline decoration-secondary-600 decoration-2 underline-offset-8'
                     : 'text-tinte-weich hover:text-tinte hover:bg-ton'
@@ -57,7 +57,7 @@ export default function Header() {
             <Link
               href="/bestellen"
               aria-current={istAktiv('/bestellen') ? 'page' : undefined}
-              className={`ml-3 h-9 px-4 inline-flex items-center rounded-lg text-[15px] font-medium border transition-colors duration-150 hover:bg-ton ${fokus} ${
+              className={`ml-3 h-9 px-4 pt-0.5 inline-flex items-center justify-center rounded-lg text-[15px] font-medium border transition-colors duration-150 hover:bg-ton ${fokus} ${
                 istAktiv('/bestellen')
                   ? 'border-secondary-600 text-secondary-600'
                   : 'border-tinte/25 text-tinte'
