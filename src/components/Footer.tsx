@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { ProtectedEmailLink, ProtectedPhoneLink } from './ProtectedContact'
 
@@ -9,8 +10,14 @@ const quickLinks = [
   { href: '/contact', label: 'Kontakt' },
 ]
 
+// The pages are prerendered at build time, so a year in the HTML is outdated after
+// New Year and breaks hydration. Only the browser fills in the year.
+const subscribe = () => () => {}
+const getYear = () => `${new Date().getFullYear()} `
+const getServerYear = () => ''
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
+  const currentYear = useSyncExternalStore(subscribe, getYear, getServerYear)
 
   return (
     <footer className="bg-primary-800 text-primary-100">
@@ -177,7 +184,7 @@ export default function Footer() {
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-primary-400">
-              © {currentYear} Hof Familie Gabathuler. Alle Rechte vorbehalten.
+              © {currentYear}Hof Familie Gabathuler. Alle Rechte vorbehalten.
             </p>
             <div className="flex items-center gap-6">
               <Link
