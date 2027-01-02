@@ -8,6 +8,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Surfaces and text of the public pages; primary/secondary/accent stay for the admin area
+        papier: '#f8f5ee',
+        karte: '#fefcf8',
+        ton: '#efe9dd',
+        linie: 'rgba(44, 35, 28, 0.12)',
+        tinte: {
+          DEFAULT: '#2c231c',
+          weich: '#5c4e42',
+          matt: '#76685b',
+        },
         primary: {
           50: '#f5f3f0',
           100: '#e8e3da',
@@ -46,11 +56,11 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-merriweather-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         serif: ['var(--font-merriweather)', 'ui-serif', 'Georgia', 'serif'],
       },
-      backgroundImage: {
-        'hero-gradient': 'linear-gradient(135deg, #8f7558 0%, #2f6f51 100%)',
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

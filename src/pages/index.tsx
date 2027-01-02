@@ -1,369 +1,202 @@
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import Layout from '@/components/Layout'
-import FeatureCard from '@/components/FeatureCard'
+import Angaben from '@/components/Angaben'
+import Bild, { Fotoalbum, type Foto } from '@/components/Bild'
+import { PfeilRechts } from '@/components/Icons'
 
-// Icons as components
-const HofladenIcon = () => (
-  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-  </svg>
-)
-
-const MutterkuhIcon = () => (
-  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-  </svg>
-)
-
-const QualitaetIcon = () => (
-  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-  </svg>
-)
-
-const features = [
+const angebote = [
   {
-    icon: <HofladenIcon />,
     title: 'Hofladen',
-    description: 'Besuchen Sie unseren Hofladen in Fläsch und entdecken Sie frische Produkte direkt vom Hof. Fleisch, Wurst und vieles mehr.',
+    description:
+      'Rindfleisch, Würste, Alpkäse, Eier und Kartoffeln, je nach Saison. Das Lädeli steht direkt auf dem Hof.',
     href: '/hofladen',
     linkText: 'Zum Hofladen',
+    bild: { src: '/images/2026/bratwuerste.jpg', alt: 'Rindsbratwürste vom Hof' },
+    breite: 'md:col-span-5',
   },
   {
-    icon: <MutterkuhIcon />,
     title: 'Mutterkuhhaltung',
-    description: 'Unsere Tiere leben in artgerechter Mutterkuhhaltung. Die Kälber wachsen bei ihren Müttern auf - natürlich und stressfrei.',
+    description:
+      'Die Kälber wachsen bei ihren Müttern auf und sind von April bis November auf der Weide.',
     href: '/about#mutterkuhhaltung',
-    linkText: 'Mehr erfahren',
+    linkText: 'So leben unsere Tiere',
+    bild: { src: '/images/2026/kalb-trinkt.jpg', alt: 'Kalb trinkt bei der Mutterkuh' },
+    breite: 'md:col-span-4',
   },
   {
-    icon: <QualitaetIcon />,
-    title: 'Frische Qualität',
-    description: 'Höchste Qualität durch traditionelle Landwirtschaft und naturnahe Produktion.',
+    title: 'Ackerbau',
+    description:
+      'Brotweizen ohne Pflanzenschutzmittel, Mais für die Tiere und Kartoffeln für den Hofladen.',
     href: '/about#ackerbau',
     linkText: 'Unsere Kulturen',
+    bild: { src: '/images/2026/weizenfeld.jpg', alt: 'Weizenfeld in Fläsch' },
+    breite: 'md:col-span-3',
   },
 ]
 
-// Gallery images - die schönsten Bilder vom Hof
-const galleryImages = [
+const fotos: Foto[] = [
   { src: '/images/2026/kuehe-st-luzisteig.jpg', alt: 'Unsere Kühe unterwegs auf der St. Luzisteig' },
+  { src: '/images/2026/maehdrescher.jpg', alt: 'Getreideernte im Abendlicht', quer: true },
+  { src: '/images/farm/Viele Kuehe.jpg', alt: 'Unsere Kuhherde auf der Weide', quer: true },
   { src: '/images/2026/mutterkuh-mit-kalb.jpg', alt: 'Mutterkuh mit ihrem Kalb' },
-  { src: '/images/family/Familie Gabathuler.JPG', alt: 'Familie Gabathuler' },
-  { src: '/images/2026/maehdrescher.jpg', alt: 'Getreideernte im Abendlicht' },
-  { src: '/images/farm/Kuehe auf Alp.jpg', alt: 'Kühe auf der Alp mit Bergpanorama' },
+  { src: '/images/farm/Kuehe auf Alp.jpg', alt: 'Kühe auf der Alp mit Bergpanorama', quer: true },
+  { src: '/images/2026/alpkaese.jpg', alt: 'Alpkäse im Käsekeller', quer: true },
   { src: '/images/2026/reben-im-herbst.jpg', alt: 'Reife Trauben im Rebberg' },
-  { src: '/images/hofladen/Hofladen von innen.jpg', alt: 'Unser Hofladen von innen' },
-  { src: '/images/farm/Viele Kuehe.jpg', alt: 'Unsere Kuhherde auf der Weide' },
-  { src: '/images/2026/bratwuerste.jpg', alt: 'Rindsbratwürste vom Hof' },
+  { src: '/images/farm/Acker3.jpg', alt: 'Kartoffelpflanzen auf dem Feld', quer: true },
+  { src: '/images/hofladen/Hofladen von innen.jpg', alt: 'Unser Hofladen von innen', quer: true },
 ]
 
 export default function Home() {
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
-        <Image
-          src="/images/hero/Hero.jpg"
-          alt="Hof Familie Gabathuler - Blick über die Felder in Fläsch"
-          fill
-          className="object-cover"
-          priority
-          quality={90}
-          sizes="100vw"
-        />
-
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-primary-900/50" />
-
-        {/* Content */}
-        <div className="relative z-10 container-custom text-center px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-          >
-            {/* Main Heading */}
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-              Willkommen auf dem
-              <br />
-              <span className="text-white">Hof Familie Gabathuler</span>
+      {/* Hero: the headline sits in the empty sky of the photo, on small screens above it */}
+      <section className="relative overflow-hidden lg:h-[calc(100svh-72px)] lg:min-h-[600px] lg:max-h-[880px]">
+        <div className="container-custom relative z-10 pt-12 pb-10 lg:pt-20">
+          <div className="auftritt max-w-[36rem]">
+            <h1 className="text-[2.5rem] leading-[1.08] sm:text-[3.25rem] lg:text-[4rem] lg:leading-[1.05] tracking-[-0.025em] font-normal text-tinte">
+              Rindfleisch <br className="hidden sm:block" />
+              ab Hof in Fläsch
             </h1>
-
-            {/* Subtitle */}
-            <p className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-              Frische Produkte direkt von unserem Hof
-              <br className="hidden sm:block" />
-              aus Fläsch, Graubünden (Bündner Herrschaft)
+            <p className="mt-5 max-w-md lg:max-w-[23rem] xl:max-w-[30rem] text-lg leading-7 text-tinte lg:mt-6">
+              Im Lädeli Tag und Nacht mit Selbstbedienung, oder als Mischpaket auf Bestellung. Von der
+              Familie Gabathuler in der Bündner Herrschaft.
             </p>
-          </motion.div>
-        </div>
-
-        {/* Scroll Indicator - positioned relative to section */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.5 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-            className="flex flex-col items-center gap-2 text-white/60"
-          >
-            <span className="text-xs tracking-widest uppercase">Entdecken</span>
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Feature Cards Section */}
-      <section className="section bg-primary-50">
-        <div className="container-custom">
-          {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12 md:mb-16"
-          >
-            <h2 className="section-title">
-              Direkt vom Hof zu Ihnen
-            </h2>
-            <p className="section-subtitle mx-auto">
-              Entdecken Sie unsere hochwertigen Produkte aus nachhaltiger, artgerechter Landwirtschaft.
-            </p>
-          </motion.div>
-
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {features.map((feature, index) => (
-              <FeatureCard
-                key={feature.title}
-                icon={feature.icon}
-                title={feature.title}
-                description={feature.description}
-                href={feature.href}
-                linkText={feature.linkText}
-                delay={index * 0.1}
-              />
-            ))}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/bestellen" className="btn-primary">
+                Fleisch bestellen
+              </Link>
+              <Link href="/hofladen" className="btn-secondary">
+                Zum Hofladen
+              </Link>
+            </div>
           </div>
         </div>
+        <div className="relative h-[72vw] max-h-[560px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+          <Image
+            src="/images/hero/Hero.jpg"
+            alt="Traktor mit Ladewagen auf den Feldern in Fläsch"
+            fill
+            className="object-cover object-[42%_100%] lg:object-[50%_100%]"
+            priority
+            quality={90}
+            sizes="100vw"
+          />
+          <div className="himmel hidden lg:block absolute inset-0" />
+        </div>
       </section>
 
-      {/* About Teaser Section */}
-      <section className="section bg-white">
+      {/* What the farm offers */}
+      <section className="section">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Image Side */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.7 }}
-              className="relative"
-            >
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden relative group">
-                <Image
-                  src="/images/family/Familie Gabathuler2.jpg"
-                  alt="Familie Gabathuler auf ihrem Hof in Fläsch"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  quality={85}
+          <h2 className="section-title mb-8 md:mb-12">Vom Stall und vom Feld ins Lädeli</h2>
+          <div className="grid gap-10 md:grid-cols-12 md:gap-6">
+            {angebote.map(({ title, description, href, linkText, bild, breite }) => (
+              <div key={title} className={breite}>
+                <Bild
+                  {...bild}
+                  format="aspect-[4/3] md:aspect-auto md:h-[320px] lg:h-[400px]"
+                  sizes="(max-width: 768px) 100vw, 500px"
                 />
-              </div>
-
-              {/* Decorative Element */}
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary-100 rounded-2xl -z-10" />
-              <div className="absolute -top-4 -left-4 w-20 h-20 bg-accent-100 rounded-xl -z-10" />
-            </motion.div>
-
-            {/* Content Side */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.7 }}
-            >
-              <span className="inline-block text-secondary-600 font-medium text-sm tracking-wider uppercase mb-4">
-                Über uns
-              </span>
-              <h2 className="section-title mb-6">
-                Familie Gabathuler
-              </h2>
-              <div className="space-y-4 text-primary-600 leading-relaxed">
-                <p>
-                  Seit Generationen bewirtschaften wir unseren Hof in Fläsch mit Leidenschaft und Respekt für die Natur. Unsere Mutterkuhhaltung steht für artgerechte Tierhaltung und höchste Qualität.
-                </p>
-                <p>
-                  Die Kälber wachsen bei ihren Müttern auf und grasen auf unseren saftigen Wiesen mit Blick auf die Bündner Bergwelt. Diese natürliche Aufzucht schmeckt man in jedem unserer Produkte.
-                </p>
-              </div>
-              <div className="mt-8">
-                <Link
-                  href="/about#geschichte"
-                  className="btn-secondary"
-                >
-                  Unsere Geschichte entdecken
+                <h3 className="mt-5 mb-1 text-lg font-medium text-tinte">{title}</h3>
+                <p className="fliesstext">{description}</p>
+                <Link href={href} className="textlink mt-3">
+                  {linkText}
+                  <PfeilRechts />
                 </Link>
               </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action Section */}
-      <section className="section bg-white">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative rounded-3xl overflow-hidden"
-          >
-            {/* Background Image */}
-            <div className="absolute inset-0">
-              <Image
-                src="/images/hofladen/Hero.jpg"
-                alt="Unser Hofladen in Fläsch"
-                fill
-                className="object-cover"
-                sizes="100vw"
-                quality={85}
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-primary-900/70" />
-            </div>
-
-            {/* Content */}
-            <div className="relative z-10 p-8 md:p-12 lg:p-16">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                {/* Text Content */}
-                <div>
-                  <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-4">
-                    Besuchen Sie unseren Hofladen
-                  </h2>
-                  <p className="text-white/80 leading-relaxed mb-6">
-                    Entdecken Sie unser vielfältiges Angebot an frischem Fleisch, hausgemachten Würsten und regionalen Spezialitäten. Wir freuen uns auf Ihren Besuch!
-                  </p>
-
-                  {/* Opening Hours */}
-                  <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-6">
-                    <h3 className="font-serif text-lg font-semibold text-white mb-3">
-                      Öffnungszeiten
-                    </h3>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between text-white/80">
-                        <span>Täglich</span>
-                        <span className="text-white font-medium">24/7 geöffnet</span>
-                      </div>
-                      <div className="text-white/80 mt-3 pt-3 border-t border-white/20">
-                        <p className="font-medium text-white">Selbstbedienung</p>
-                        <p className="mt-1">Bezahlung mit Twint oder Bar</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-4">
-                    <Link href="/contact" className="btn-primary bg-secondary-500 hover:bg-secondary-600">
-                      Kontakt aufnehmen
-                    </Link>
-                    <Link href="/hofladen" className="btn-secondary border-white/30 text-white hover:bg-white hover:text-primary-800">
-                      Mehr zum Hofladen
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Location Card */}
-                <div className="bg-white rounded-2xl p-6 shadow-xl">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-secondary-100 rounded-xl flex items-center justify-center">
-                      <svg className="w-6 h-6 text-secondary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h4 className="font-serif text-lg font-semibold text-primary-800">Standort</h4>
-                      <p className="text-primary-600 text-sm">Fläsch, Graubünden</p>
-                    </div>
-                  </div>
-                  <address className="not-italic text-primary-600 mb-4">
-                    <p className="font-medium text-primary-800">Familie Gabathuler</p>
-                    <p>St. Luzi 15</p>
-                    <p>7306 Fläsch</p>
-                  </address>
-                  <div className="flex items-center gap-3 text-primary-600">
-                    <svg className="w-5 h-5 text-secondary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                    <a href="tel:+41796400183" className="hover:text-secondary-600 transition-colors">
-                      079 640 01 83
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Gallery Section */}
-      <section className="section bg-primary-50">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="section-title">Einblicke vom Hof</h2>
-            <p className="section-subtitle mx-auto">
-              Impressionen aus unserem Alltag auf dem Bauernhof
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {galleryImages.map((image, index) => (
-              <motion.div
-                key={image.src}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative h-80 rounded-xl overflow-hidden group"
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  quality={85}
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <p className="text-white text-sm font-medium">{image.alt}</p>
-                </div>
-              </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Family */}
+      <section className="pb-16 md:pb-24">
+        <div className="container-custom grid gap-8 lg:grid-cols-12 lg:gap-16 lg:items-center">
+          <Bild
+            src="/images/family/Familie Gabathuler.JPG"
+            alt="Familie Gabathuler auf ihrem Hof in Fläsch"
+            format="aspect-[3/2]"
+            sizes="(max-width: 1024px) 100vw, 700px"
+            className="lg:col-span-7"
+          />
+          <div className="lg:col-span-5">
+            <h2 className="section-title mb-5">Seit 1784 im Cadluzi, heute in 7.&nbsp;Generation</h2>
+            <div className="fliesstext space-y-4">
+              <p>
+                Seit Generationen bewirtschaften wir unseren Hof in Fläsch mit Respekt für die Natur.
+                Seit dem 1. Januar 2027 führt ihn Jann Gabathuler.
+              </p>
+              <p>
+                Die Kälber grasen mit ihren Müttern auf unseren Wiesen mit Blick auf die Bündner
+                Bergwelt. Diese natürliche Aufzucht schmeckt man.
+              </p>
+            </div>
+            <Link href="/about#geschichte" className="btn-secondary mt-8">
+              Unsere Geschichte
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Farm shop */}
+      <section className="bg-ton">
+        <div className="container-custom section grid gap-8 lg:grid-cols-12 lg:gap-16 lg:items-center">
+          <div className="lg:col-span-6">
+            <h2 className="section-title mb-5">Das Lädeli ist Tag und Nacht offen</h2>
+            <p className="fliesstext mb-8">
+              Sie nehmen die Produkte, schreiben sie mit dem Preis ins Einkaufsheft und bezahlen den
+              Betrag. Einen Termin brauchen Sie nicht.
+            </p>
+            <Angaben
+              zeilen={[
+                { name: 'Offen', wert: 'Täglich, 24 Stunden' },
+                { name: 'Bezahlen', wert: 'Twint oder bar' },
+                {
+                  name: 'Adresse',
+                  wert: (
+                    <address className="not-italic">
+                      Familie Gabathuler
+                      <br />
+                      St. Luzi 15, 7306 Fläsch
+                    </address>
+                  ),
+                },
+                {
+                  name: 'Telefon',
+                  wert: (
+                    <a href="tel:+41796400183" className="textlink">
+                      079 640 01 83
+                    </a>
+                  ),
+                },
+              ]}
+            />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/hofladen" className="btn-primary">
+                Mehr zum Hofladen
+              </Link>
+              <Link href="/contact" className="btn-secondary">
+                Kontakt aufnehmen
+              </Link>
+            </div>
+          </div>
+          <Bild
+            src="/images/hofladen/Hero.jpg"
+            alt="Unser Hofladen in Fläsch, das Selbstbedienungslädeli vor der Scheune"
+            format="aspect-[4/5]"
+            position="object-bottom"
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="order-first lg:order-none lg:col-span-6"
+          />
+        </div>
+      </section>
+
+      {/* Photos */}
+      <section className="section">
+        <div className="container-custom">
+          <h2 className="section-title mb-8 md:mb-12">Durchs Jahr auf dem Hof</h2>
+          <Fotoalbum fotos={fotos} />
         </div>
       </section>
     </Layout>
